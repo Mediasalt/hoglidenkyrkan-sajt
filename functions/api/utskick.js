@@ -32,5 +32,12 @@ export async function onRequestPost({ env, request }) {
       if (d.meta && d.meta.changes) rapport.push({ event: ev.adress, raderade: d.meta.changes });
     }
   }
+  // Håll Brevo-nyckeln aktiv: Brevo stänger av nycklar som inte används på 90 dagar.
+  if (env.MAIL_API_KEY && (env.MAIL_PROVIDER || 'brevo') === 'brevo' && env.BREVO_LIST_ID) {
+    try {
+      const r = await fetch(`https://api.brevo.com/v3/contacts/lists/${env.BREVO_LIST_ID}`, { headers: { 'api-key': env.MAIL_API_KEY, accept: 'application/json' } });
+      rapport.push({ brevo: r.status });
+    } catch (e) { rapport.push({ brevo: 'fel' }); }
+  }
   return json({ datum: today, rapport });
 }

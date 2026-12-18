@@ -349,6 +349,7 @@ h2.caps,.tagline h2{text-transform:uppercase;font-weight:900}
 .form-error{background:#fbeaea;color:#7a1f1f;padding:.7rem .9rem;border-radius:var(--radius);font:500 .92rem var(--sans);margin:0}
 .platser{font:600 .95rem var(--sans);color:var(--moss);margin:.2rem 0 1rem}
 .platser.full{color:#a33}
+.platser.snart{font-size:1.1rem;padding:.9rem 1.1rem;border-radius:12px;background:rgba(57,88,84,.08)}
 .anmalan .form-ok{margin-top:0}
 #anmalan .card{position:sticky;top:90px}
 @media (max-width:820px){#anmalan .card{position:static}}

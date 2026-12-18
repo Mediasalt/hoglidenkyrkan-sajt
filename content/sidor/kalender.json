@@ -8,5 +8,11 @@
   "text": "Kultur- och studieverksamheten sker i samarbete med Bilda. Vill du vara med och hjälpa till? [Hör av dig här](/nasta-steg/).",
   "formular": "",
   "sidokort": [],
-  "galleri": []
+  "galleri": [],
+  "arstidsbilder": {
+    "vinter": "/img/uploads/arstid-vinter.jpg",
+    "var": "/img/uploads/arstid-var.jpg",
+    "sommar": "/img/uploads/arstid-sommar.jpg",
+    "host": "/img/uploads/arstid-host.jpg"
+  }
 }

@@ -273,8 +273,17 @@ function mallStandard(p, meta, cal) {
   return html;
 }
 
+// Årstidsbild: vinter dec–mar, vår apr–maj, sommar jun–aug, höst sep–nov (Hälsingland-anpassat).
+const ARSTID = (m) => (m === 12 || m <= 3 ? 'vinter' : m <= 5 ? 'var' : m <= 8 ? 'sommar' : 'host');
+function arstidsHero(meta, p) {
+  const a = p.arstidsbilder || {};
+  const bilder = Object.fromEntries(['vinter', 'var', 'sommar', 'host'].map((k) => [k, a[k] || p.toppbild]).filter(([, v]) => v));
+  const nu = bilder[ARSTID(Number(today.slice(5, 7)))] || p.toppbild;
+  const data = Object.fromEntries(Object.entries(bilder).map(([k, v]) => { const r = imgSrc(v); return [k, r ? { src: r.src, srcset: r.srcset || '' } : null]; }));
+  return hero(meta, nu, p.ingress).replace('<section class="page-hero">', `<section class="page-hero" data-arstid='${esc(JSON.stringify(data))}'>`);
+}
 function mallKalender(p, meta, cal) {
-  return hero(meta, p.toppbild, p.ingress) + `<section class="section on-light"><div class="wrap">
+  return arstidsHero(meta, p) + `<section class="section on-light"><div class="wrap">
 <h2 class="sr-only">Varje vecka</h2>${K.renderWeekly(cal.weekly)}
 <div class="cal-tools"><div class="chips" role="group" aria-label="Filtrera kalendern">
 <button class="chip" data-cat="alla" aria-pressed="true">Alla</button>
@@ -376,6 +385,8 @@ function datumSpann(f, t) {
   return `${a.getUTCDate()} ${K.MANADER[a.getUTCMonth()]}–${b.getUTCDate()} ${K.MANADER[b.getUTCMonth()]} ${b.getUTCFullYear()}`;
 }
 const anmalanOppen = (e) => e.anmalan_oppen && (!e.sista_anmalan || today <= String(e.sista_anmalan).slice(0, 10)) && today <= e.datum_fran;
+const oppnarTid = (e) => { const m = String(e.anmalan_oppnar || '').match(/^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}):(\d{2}))?/); return m ? { datum: m[1], tid: m[2] ? `${m[2]}.${m[3]}` : '' } : null; };
+const oppnarText = (e) => { const o = oppnarTid(e); if (!o) return ''; const d = new Date(o.datum + 'T12:00:00Z'); return `${K.DAGAR[d.getUTCDay()].toLowerCase()} ${datumText(o.datum)}${o.tid && o.tid !== '00.00' ? ' kl ' + o.tid : ''}`; };
 
 function anmalanForm(e) {
   const fragor = (e.extra_fragor || []).map((q, i) => {
@@ -385,7 +396,7 @@ function anmalanForm(e) {
     return `<label>${esc(q.fraga)}<input name="extra_${i}"${req}></label>`;
   }).join('');
   const oppen = anmalanOppen(e);
-  const form = oppen ? `<div class="form-wrap anmalan" data-event="${esc(e.adress)}">
+  const form = oppen ? `<div class="form-wrap anmalan" data-event="${esc(e.adress)}"${e.anmalan_oppnar ? ` data-oppnar-text="${esc(oppnarText(e))}"` : ''}>
 <p class="platser" aria-live="polite"></p>
 <form class="f" data-anmalan action="/api/anmalan/${esc(e.adress)}" method="POST" novalidate>
 <label class="hp" aria-hidden="true">Lämna tomt<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
@@ -401,7 +412,7 @@ ${fragor}
 <div class="form-ok" role="status"></div></div>` : `<p class="lead">Anmälan är stängd.</p>`;
   return { form, oppen };
 }
-const factsList = (e) => `<ul class="list-plain"><li><b>När</b><span>${esc(datumSpann(e.datum_fran, e.datum_till))}</span></li><li><b>Var</b><span>${esc((PLATSER[e.plats] || { namn: e.plats }).namn)}</span></li>${e.pris ? `<li><b>Pris</b><span>${esc(e.pris)}</span></li>` : ''}${e.sista_anmalan ? `<li><b>Sista anmälan</b><span>${esc(datumText(String(e.sista_anmalan).slice(0, 10)))}</span></li>` : ''}</ul>`;
+const factsList = (e) => `<ul class="list-plain"><li><b>När</b><span>${esc(datumSpann(e.datum_fran, e.datum_till))}</span></li><li><b>Var</b><span>${esc((PLATSER[e.plats] || { namn: e.plats }).namn)}</span></li>${e.pris ? `<li><b>Pris</b><span>${esc(e.pris)}</span></li>` : ''}${e.anmalan_oppnar && oppnarTid(e).datum >= today ? `<li><b>Anmälan öppnar</b><span>${esc(oppnarText(e))}</span></li>` : ''}${e.sista_anmalan ? `<li><b>Sista anmälan</b><span>${esc(datumText(String(e.sista_anmalan).slice(0, 10)))}</span></li>` : ''}</ul>`;
 
 function mallAnmalan(e, meta) {
   if (e.tema === 'ung') return mallUng(e, meta);
@@ -482,7 +493,7 @@ async function build() {
     const plats = PLATSER[e.plats] || { namn: e.plats || 'Höglidenkyrkan', adress: '' };
     const tid = e.starttid || '10:00';
     cal.events.push({ id: `${e.adress}-${e.datum_fran}`, titel: e.rubrik || e.titel, kategori: KATEGORIER[e.kategori] ? e.kategori : (KATEGORI_ALIAS[e.kategori] || 'unga'), datum: e.datum_fran, tid, slut: '', plats,
-      beskrivning: e.beskrivning || '', egenBeskrivning: true, predikan: '', lovsang: '', info: `${datumSpann(e.datum_fran, e.datum_till)}${anmalanOppen(e) ? ' · Anmälan öppen' : ''}`,
+      beskrivning: e.beskrivning || '', egenBeskrivning: true, predikan: '', lovsang: '', info: `${datumSpann(e.datum_fran, e.datum_till)}${anmalanOppen(e) ? (e.anmalan_oppnar && oppnarTid(e).datum >= today ? ` · Anmälan öppnar ${datumText(oppnarTid(e).datum).replace(/ \d{4}$/, '')}${oppnarTid(e).tid ? ' kl ' + oppnarTid(e).tid : ''}` : ' · Anmälan öppen') : ''}`,
       lank: `/${e.adress}/`, start: K.isoLocal(e.datum_fran, tid), end: K.isoLocal(e.datum_till, '23:59'), aterkommande: null, installt: false });
   }
   cal.events.sort((a, b) => a.start.localeCompare(b.start));

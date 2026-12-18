@@ -26,8 +26,18 @@ const ok = (c, m) => { console.log((c ? 'OK  ' : 'FEL ') + m); if (!c) process.e
 
 // minska kapaciteten till 2 för testet
 const evPath = path.join(ROOT, 'dist/_data/anmalan/risen.json');
-const orig = fs.readFileSync(evPath, 'utf8'); const ev = JSON.parse(orig); ev.max_platser = 2; fs.writeFileSync(evPath, JSON.stringify(ev));
+const orig = fs.readFileSync(evPath, 'utf8'); const ev = JSON.parse(orig); ev.max_platser = 2; delete ev.anmalan_oppnar; fs.writeFileSync(evPath, JSON.stringify(ev));
 try {
+  // automatisk öppning: före öppningstiden är anmälan stängd
+  fs.writeFileSync(evPath, JSON.stringify({ ...ev, anmalan_oppnar: '2099-01-15T18:00' }));
+  let r0 = await anm.onRequestGet({ env, request: req('/api/anmalan/risen'), params: { event: 'risen' } });
+  let j0 = await r0.json(); ok(!j0.oppen && j0.oppnar === '2099-01-15T18:00', `öppnar senare: ${JSON.stringify(j0)}`);
+  r0 = await anm.onRequestPost({ env, request: req('/api/anmalan/risen', { method: 'POST', body: form({ namn: 'Tidig', epost: 't@ex.se', telefon: '070', samtycke: 'ja' }) }), params: { event: 'risen' } });
+  ok(r0.status === 409, 'anmälan före öppning stoppas');
+  fs.writeFileSync(evPath, JSON.stringify({ ...ev, anmalan_oppnar: '2020-01-01T00:00' }));
+  j0 = await (await anm.onRequestGet({ env, request: req('/api/anmalan/risen'), params: { event: 'risen' } })).json();
+  ok(j0.oppen && !j0.oppnar, 'efter öppningstiden är anmälan öppen');
+  fs.writeFileSync(evPath, JSON.stringify(ev));
   let r = await anm.onRequestGet({ env, request: req('/api/anmalan/risen'), params: { event: 'risen' } });
   let j = await r.json(); ok(j.oppen && j.kvar === 2, `status: ${JSON.stringify(j)}`);
   r = await anm.onRequestPost({ env, request: req('/api/anmalan/risen', { method: 'POST', body: form({ namn: 'A', epost: 'x' }) }), params: { event: 'risen' } });

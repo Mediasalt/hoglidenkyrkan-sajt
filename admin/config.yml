@@ -514,6 +514,14 @@ collections:
     widget: boolean
     required: false
     default: true
+  - name: anmalan_oppnar
+    label: Anmälan öppnar automatiskt (datum och tid, lämna tomt = öppen direkt)
+    widget: datetime
+    required: false
+    format: YYYY-MM-DDTHH:mm
+    date_format: YYYY-MM-DD
+    time_format: HH:mm
+    picker_utc: true
   - name: max_platser
     label: Max antal deltagare (tomt = obegränsat)
     widget: number
@@ -983,6 +991,37 @@ collections:
       buttons: *id004
       editor_components: *id005
       modes: *id006
+    - name: arstidsbilder
+      label: Årstidsbilder i toppen (byts automatiskt)
+      widget: object
+      required: false
+      collapsed: true
+      hint: Vinter dec–mar, vår apr–maj, sommar jun–aug, höst sep–nov. Tom ruta = toppbilden ovan används.
+      fields:
+      - name: vinter
+        label: Vinter
+        widget: image
+        required: false
+        choose_url: false
+        hint: Stora foton går bra – de krymps automatiskt.
+      - name: var
+        label: Vår
+        widget: image
+        required: false
+        choose_url: false
+        hint: Stora foton går bra – de krymps automatiskt.
+      - name: sommar
+        label: Sommar
+        widget: image
+        required: false
+        choose_url: false
+        hint: Stora foton går bra – de krymps automatiskt.
+      - name: host
+        label: Höst
+        widget: image
+        required: false
+        choose_url: false
+        hint: Stora foton går bra – de krymps automatiskt.
     format: json
   - name: ge
     label: Ge en gåva

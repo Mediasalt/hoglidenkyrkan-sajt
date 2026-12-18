@@ -146,5 +146,6 @@
       "svar": "Använd avbokningslänken i bekräftelsemejlet. Då går platsen vidare till någon på väntelistan."
     }
   ],
-  "kategori": "unga"
+  "kategori": "unga",
+  "anmalan_oppnar": "2027-01-31T15:00"
 }

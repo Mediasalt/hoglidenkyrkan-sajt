@@ -84,7 +84,9 @@ pages = [
     f('varderingar', 'Värderingar', 'list', collapsed=True, summary='{{fields.rubrik}}', fields=[f('rubrik', 'Värdering'), f('text', 'Förklaring', **MD)]),
     f('historia', 'Historia och mission', **MD)]},
   {'name': 'kalender', 'label': 'Kalendersidan (texter)', 'file': 'content/sidor/kalender.json', 'fields': SEO + [
-    f('rubrik', 'Huvudrubrik', required=True), bild(), f('ingress', 'Text under rubriken', 'text'), f('text', 'Text under kalendern', **MD)]},
+    f('rubrik', 'Huvudrubrik', required=True), bild(), f('ingress', 'Text under rubriken', 'text'), f('text', 'Text under kalendern', **MD),
+    f('arstidsbilder', 'Årstidsbilder i toppen (byts automatiskt)', 'object', collapsed=True, hint='Vinter dec–mar, vår apr–maj, sommar jun–aug, höst sep–nov. Tom ruta = toppbilden ovan används.', fields=[
+      bild('vinter', 'Vinter'), bild('var', 'Vår'), bild('sommar', 'Sommar'), bild('host', 'Höst')])]},
   {'name': 'ge', 'label': 'Ge en gåva', 'file': 'content/sidor/ge.json', 'fields': SEO + [
     f('rubrik', 'Huvudrubrik', required=True), bild(), f('ingress', 'Text under rubriken', 'text'),
     f('text', 'Text under gåvonumren', **MD, hint='Swish-, bankgiro- och plusgironummer ändras under Inställningar.')]},
@@ -145,7 +147,7 @@ anmalan_coll = {'name': 'anmalan', 'label': 'Event med anmälan', 'label_singula
     f('medverkande_text', 'Medverkande – text', 'text'),
     f('medverkande', 'Medverkande', 'list', collapsed=True, summary='{{fields.namn}}', fields=[f('namn', 'Namn'), f('text', 'Kort presentation', 'text'), bild('bild', 'Bild')]),
     f('faq', 'Frågor & svar', 'list', collapsed=True, summary='{{fields.fraga}}', fields=[f('fraga', 'Fråga'), f('svar', 'Svar', **MD)]),
-    f('anmalan_oppen', 'Anmälan öppen', 'boolean', default=True), f('max_platser', 'Max antal deltagare (tomt = obegränsat)', 'number', value_type='int', min=1),
+    f('anmalan_oppen', 'Anmälan öppen', 'boolean', default=True), f('anmalan_oppnar', 'Anmälan öppnar automatiskt (datum och tid, lämna tomt = öppen direkt)', 'datetime', required=False, format='YYYY-MM-DDTHH:mm', date_format='YYYY-MM-DD', time_format='HH:mm', picker_utc=True), f('max_platser', 'Max antal deltagare (tomt = obegränsat)', 'number', value_type='int', min=1),
     f('visa_platser_kvar', 'Visa hur många platser som är kvar', 'boolean', default=True), f('sista_anmalan', 'Sista anmälningsdag', **DATE),
     f('vantelista', 'Väntelista när det är fullt', 'boolean', default=True),
     f('extra_fragor', 'Extra frågor i anmälan', 'list', label_singular='fråga', collapsed=True, summary='{{fields.fraga}}',

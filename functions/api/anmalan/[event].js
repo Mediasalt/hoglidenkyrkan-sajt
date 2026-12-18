@@ -1,8 +1,11 @@
 /* /api/anmalan/<event>  GET: platsläge  ·  POST: ny anmälan */
-import { json, loadEvent, counts, readBody, clean, isEmail, randomToken, nowIso, todaySthlm, mailParticipant, sendMail, mailLayout, esc, datumText } from '../../../server/lib.js';
+import { json, loadEvent, counts, readBody, clean, isEmail, randomToken, nowIso, todaySthlm, nowSthlm, normTid, mailParticipant, sendMail, mailLayout, esc, datumText } from '../../../server/lib.js';
 
+// Anmälan öppnar automatiskt vid anmalan_oppnar (lokal svensk tid, t.ex. "2027-01-15T18:00").
+const oppnarSenare = (ev, nu = nowSthlm()) => { const o = normTid(ev.anmalan_oppnar); return o && nu < o ? o : ''; };
 function oppen(ev, today = todaySthlm()) {
   if (!ev.anmalan_oppen) return false;
+  if (oppnarSenare(ev)) return false;
   if (ev.sista_anmalan && today > String(ev.sista_anmalan).slice(0, 10)) return false;
   if (ev.datum_fran && today > String(ev.datum_fran).slice(0, 10)) return false;
   return true;
@@ -11,7 +14,7 @@ async function status(env, ev) {
   const c = await counts(env, ev.adress);
   const max = Number(ev.max_platser) || 0;
   const kvar = max ? Math.max(0, max - c.bekraftad) : null;
-  return { oppen: oppen(ev), max: max || null, kvar, fullt: max ? kvar === 0 : false, vantelista: !!ev.vantelista };
+  return { oppen: oppen(ev), oppnar: (ev.anmalan_oppen && oppnarSenare(ev)) || null, max: max || null, kvar, fullt: max ? kvar === 0 : false, vantelista: !!ev.vantelista };
 }
 
 export async function onRequestGet({ env, request, params }) {
@@ -28,7 +31,7 @@ export async function onRequestPost({ env, request, params }) {
   if (b._gotcha) return json({ status: 'bekraftad' }); // skräppost – låtsas att allt gick bra
 
   const st = await status(env, ev);
-  if (!st.oppen) return json({ fel: 'Anmälan är stängd.' }, 409);
+  if (!st.oppen) return json({ fel: st.oppnar ? 'Anmälan har inte öppnat än.' : 'Anmälan är stängd.' }, 409);
 
   const a = {
     namn: clean(b.namn, 120), epost: clean(b.epost, 160).toLowerCase(), telefon: clean(b.telefon, 40),

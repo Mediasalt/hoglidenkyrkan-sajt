@@ -138,12 +138,32 @@
     });
   });
 
+  /* Årstidsbild i toppen (kalendern): byter efter aktuell månad */
+  d.querySelectorAll('[data-arstid]').forEach(function (h) {
+    try {
+      var b = JSON.parse(h.getAttribute('data-arstid')), m = new Date().getMonth() + 1;
+      var k = (m === 12 || m <= 3) ? 'vinter' : m <= 5 ? 'var' : m <= 8 ? 'sommar' : 'host';
+      var im = h.querySelector('img.bg'), x = b[k];
+      if (im && x && im.getAttribute('src') !== x.src) { if (x.srcset) im.srcset = x.srcset; im.src = x.src; }
+    } catch (e) {}
+  });
+
   /* Anmälan till event */
   d.querySelectorAll('.anmalan[data-event]').forEach(function (wrap) {
     var f = wrap.querySelector('form'), info = wrap.querySelector('.platser'), err = wrap.querySelector('.form-error'), ok = wrap.querySelector('.form-ok');
     var st = PREVIEW ? Promise.resolve({ oppen: true, max: 100, kvar: 63, fullt: false, vantelista: true })
       : fetch(f.action, { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); });
     st.then(function (x) {
+      if (!x.oppen && x.oppnar) {
+        var txt = wrap.getAttribute('data-oppnar-text') || x.oppnar.replace('T', ' kl ');
+        f.hidden = true; info.textContent = 'Anmälan öppnar ' + txt + '.'; info.classList.add('snart');
+        // Kolla varje minut om anmälan har öppnat, så sidan öppnar sig själv utan att besökaren laddar om.
+        if (!PREVIEW) var t = setInterval(function () {
+          fetch(f.action, { headers: { Accept: 'application/json' }, cache: 'no-store' }).then(function (r) { return r.json(); })
+            .then(function (y) { if (y.oppen) { clearInterval(t); location.reload(); } }).catch(function () {});
+        }, 60000);
+        return;
+      }
       if (!x.oppen) { wrap.innerHTML = '<p class="lead">Anmälan är stängd.</p>'; return; }
       if (x.fullt) { info.textContent = x.vantelista ? 'Fullbokat – du kan anmäla dig till väntelistan.' : 'Fullbokat.'; info.classList.add('full'); if (!x.vantelista) f.hidden = true; }
       else if (x.kvar !== null && x.kvar <= 30) info.textContent = x.kvar + ' av ' + x.max + ' platser kvar';

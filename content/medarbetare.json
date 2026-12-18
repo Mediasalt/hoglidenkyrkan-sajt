@@ -12,21 +12,21 @@
       "roll": "Skolchef & ekonomi",
       "epost": "debora.svedman@hoglidenkyrkan.se",
       "telefon": "070-339 00 71",
-      "bild": ""
+      "bild": "/img/uploads/debora.jpg"
     },
     {
       "namn": "Rebecca Holmström",
       "roll": "Koordinator",
       "epost": "rebecca.holmstrom@hoglidenkyrkan.se",
       "telefon": "076-027 42 16",
-      "bild": ""
+      "bild": "/img/uploads/rebecca.jpg"
     },
     {
       "namn": "Lotta Karlsson",
       "roll": "Rektor, förskolan Klippan",
       "epost": "klippan@hoglidenkyrkan.se",
       "telefon": "",
-      "bild": ""
+      "bild": "/img/uploads/lotta.jpg"
     }
   ]
 }

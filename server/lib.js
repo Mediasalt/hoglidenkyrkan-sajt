@@ -19,6 +19,13 @@ const MANADER = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 
 export function todaySthlm(d = new Date()) {
   return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
 }
+// Nu i Stockholm som YYYY-MM-DDTHH:MM (för jämförelse med t.ex. anmalan_oppnar)
+export function nowSthlm(d = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d).map((x) => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+}
+// "2027-01-15T18:00" eller "2027-01-15 18:00" → "2027-01-15T18:00"
+export const normTid = (v) => { const m = String(v || '').trim().match(/^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}):(\d{2}))?/); return m ? `${m[1]}T${m[2] || '00'}:${m[3] || '00'}` : ''; };
 export const daysBetween = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
 
 export function datumText(fran, till) {
