@@ -14,4 +14,5 @@ MAIL_PROVIDER = "brevo"
 MAIL_FROM = "Höglidenkyrkan <info@hoglidenkyrkan.se>"
 NOTIFY_TO = "info@hoglidenkyrkan.se"
 BREVO_LIST_ID = "3"   # id på listan "Nyhetsbrev" i Brevo
-# Hemligheter (MAIL_API_KEY, CRON_SECRET, EXPORT_KEY) sätts i Cloudflare-panelen, inte här.
+GITHUB_CLIENT_ID = "Ov23liGTyYiZaQ2wttKi"   # GitHub-OAuth-appen "Höglidenkyrkan – redigering" (inloggning till /admin)
+# Hemligheter (MAIL_API_KEY, CRON_SECRET, EXPORT_KEY, GITHUB_CLIENT_SECRET) sätts i Cloudflare-panelen, inte här.
