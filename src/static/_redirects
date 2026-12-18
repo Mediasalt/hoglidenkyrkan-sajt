@@ -1,0 +1,20 @@
+# 301-omdirigeringar från gamla Wix-adresser (Cloudflare Pages-format)
+/ny                    /ny-har/              301
+/about-4               /samtal/              301
+/n%C3%A4sta-steg       /nasta-steg/          301
+/nästa-steg            /nasta-steg/          301
+/klippan               /forskolan-klippan/   301
+/privacy-policy        /integritetspolicy/   301
+/about-6               /om-oss/              301
+/mission               /om-oss/              301
+/leadership            /om-oss/#medarbetare  301
+/framtid               /om-oss/              301
+/book-online           /konferens/           301
+/aktuellt              /kalender/            301
+/sommarlagret          /kalender/            301
+/online                /podcast/             301
+/events-1/*            /kalender/            301
+/event-details/*       /kalender/            301
+/blogg                 /                     302
+/post/*                /                     302
+# Blogg: 302 (tillfällig) tills inläggen är flyttade – se README.

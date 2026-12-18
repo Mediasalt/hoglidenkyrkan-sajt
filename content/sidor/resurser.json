@@ -1,0 +1,29 @@
+{
+  "titel": "Resurser – bönekalender och material",
+  "rubrik": "Resurser för tillväxt",
+  "beskrivning": "Gratis material från Höglidenkyrkan i Hudiksvall: bönekalender, folder om Hjärtats jordmån och en guide för att leda någon till tro. Ladda ner som PDF.",
+  "toppbild": "/img/uploads/resurser.jpg",
+  "ingress": "Material som kan stödja dig i ditt andliga liv, ditt ledarskap och ditt engagemang i kyrkan. Fritt att använda.",
+  "fakta": [],
+  "text": "",
+  "formular": "",
+  "sidokort": [],
+  "galleri": [],
+  "filer": [
+    {
+      "rubrik": "Bönekalender 2026",
+      "text": "Under 2026 vill vi som församling ta ett gemensamt steg djupare i bön. Bönekalendern är en inbjudan att dag för dag stämma in i samma fokus, samma längtan och samma tro – även när vi befinner oss på olika platser.",
+      "fil": "https://www.hoglidenkyrkan.se/_files/ugd/f8549a_9b6460e8cd2e4bf7aa00254f44d0ddf5.pdf"
+    },
+    {
+      "rubrik": "Folder: Hjärtats jordmån",
+      "text": "En 7-dagarsplan som steg för steg hjälper dig att förbereda ditt hjärta som god jord, utifrån Jesu liknelse om såningsmannen (Mark 4:1–9).",
+      "fil": "https://www.hoglidenkyrkan.se/_files/ugd/f8549a_794e471c09f645d3a9061c082356d972.pdf"
+    },
+    {
+      "rubrik": "Guide: Att leda någon till frälsning",
+      "text": "En konkret steg-för-steg-guide som bygger på Bibelns grund och erfarenhet från själavård och församlingsliv.",
+      "fil": "https://www.hoglidenkyrkan.se/_files/ugd/1e4559_50e44b2174044321b5977712c621d4e2.pdf"
+    }
+  ]
+}

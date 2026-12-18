@@ -1,0 +1,13 @@
+{
+  "name": "hoglidenkyrkan-sajt",
+  "private": true,
+  "description": "Höglidenkyrkans webbplats – statisk sajt som byggs på Cloudflare Pages",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "marked": "18.0.10",
+    "sharp": "0.35.4"
+  }
+}

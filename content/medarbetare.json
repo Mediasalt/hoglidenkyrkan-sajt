@@ -1,0 +1,32 @@
+{
+  "personer": [
+    {
+      "namn": "Hans-Erik Bylund",
+      "roll": "Pastor",
+      "epost": "hans-erik.bylund@pingst.se",
+      "telefon": "",
+      "bild": ""
+    },
+    {
+      "namn": "Debora Svedman",
+      "roll": "Skolchef & ekonomi",
+      "epost": "debora.svedman@hoglidenkyrkan.se",
+      "telefon": "070-339 00 71",
+      "bild": ""
+    },
+    {
+      "namn": "Rebecca Holmström",
+      "roll": "Koordinator",
+      "epost": "rebecca.holmstrom@hoglidenkyrkan.se",
+      "telefon": "076-027 42 16",
+      "bild": ""
+    },
+    {
+      "namn": "Lotta Karlsson",
+      "roll": "Rektor, förskolan Klippan",
+      "epost": "klippan@hoglidenkyrkan.se",
+      "telefon": "",
+      "bild": ""
+    }
+  ]
+}

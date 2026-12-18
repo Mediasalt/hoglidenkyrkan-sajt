@@ -1,0 +1,28 @@
+{
+  "titel": "Ny här? Planera ditt besök",
+  "rubrik": "Välkommen hem!",
+  "beskrivning": "Första gången i Höglidenkyrkan i Hudiksvall? Gudstjänst söndagar kl 11.00, KIDS för barnen och gratis parkering. Vi möter dig gärna i entrén.",
+  "toppbild": "/img/uploads/ny.jpg",
+  "ingress": "Oavsett om du har en tro sedan tidigare eller bara vill utforska vad kyrkan handlar om – du är varmt välkommen.",
+  "fakta": [],
+  "text": "## En plats för gemenskap, hopp och tro\n\nHöglidenkyrkan är en plats där du kan hitta gemenskap, hopp och en tro som bär genom livet. Oavsett var du befinner dig på din resa är du värdefull och alltid välkommen här.\n\nVarje vecka samlas vi för gudstjänst, gemenskap och undervisning – och vi skulle gärna lära känna dig.\n\n## Planera ditt besök\n\nAtt besöka en kyrka för första gången kan kännas ovant, särskilt om man inte känner någon. Vissa vill komma in anonymt och bara känna på stämningen, andra vill bli mottagna av någon. Båda är helt okej!\n\nOm du vill att någon från oss möter dig och är med dig under besöket ordnar vi gärna det.",
+  "formular": "",
+  "sidokort": [
+    {
+      "rubrik": "Bra att veta",
+      "text": "- **Gudstjänst:** söndagar kl 11.00\n- **Barn:** KIDS – barnkyrka under de flesta gudstjänster\n- **Nattvard:** första söndagen i månaden\n- **Adress:** [Högliden 5, Hudiksvall](https://maps.google.com/?q=Högliden+5,+824+52+Hudiksvall)\n- **Parkering:** gratis parkering vid kyrkan\n- **Tillgänglighet:** hiss och RWC finns\n- **Efteråt:** kaffe och gemenskap\n- **Klädsel:** kom som du är",
+      "knapp_text": "",
+      "knapp_lank": ""
+    },
+    {
+      "rubrik": "Har du barn med dig?",
+      "text": "Under de flesta gudstjänster har vi **KIDS** – barnkyrka för de yngre barnen medan gudstjänsten pågår. För barn i åk 3–6 finns [FROG](/frog/) varannan fredag, och för dig i åk 7 och uppåt finns [BOOST](/boost/) på fredagskvällar.",
+      "knapp_text": "",
+      "knapp_lank": ""
+    }
+  ],
+  "galleri": [],
+  "knapp_text": "Be någon möta mig",
+  "knapp_lank": "/kontakt/",
+  "visa_kommande": true
+}

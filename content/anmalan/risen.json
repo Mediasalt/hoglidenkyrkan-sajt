@@ -1,0 +1,150 @@
+{
+  "adress": "risen",
+  "titel": "Risen Conference 2027 – ungdomskonferens i Hudiksvall",
+  "beskrivning": "Risen Conference är en ungdomskonferens för högstadiet och gymnasiet under påskhelgen 2027 i Höglidenkyrkan, Hudiksvall. Max 100 platser – anmäl dig här!",
+  "rubrik": "Risen Conference",
+  "underrubrik": "26–28 mars 2027 · Höglidenkyrkan, Hudiksvall",
+  "toppbild": "/img/uploads/hero.jpg",
+  "datum_fran": "2027-03-26",
+  "datum_till": "2027-03-28",
+  "starttid": "14:30",
+  "plats": "hoglidenkyrkan",
+  "pris": "Betalas på plats. Priset meddelas senare.",
+  "fakta": [
+    "Högstadiet & gymnasiet",
+    "Påskhelgen",
+    "Max 100 platser",
+    "@risenconference"
+  ],
+  "text": "**Påsken handlar om att döden inte fick sista ordet. Jesus dog – och reste sig igen. Det är därför vi heter Risen.**\n\nRisen Conference är en ungdomskonferens för dig som går i högstadiet eller gymnasiet. Under påskhelgen fyller vi Höglidenkyrkan med lovsång, undervisning, smågrupper, skratt och sena kvällar med vänner – gamla och nya.\n\nKanske har du följt Jesus länge. Kanske är du bara nyfiken. Oavsett var du står finns det plats för dig här. Kom som du är, ta med en kompis och var med när vi firar att hoppet lever.",
+  "anmalan_oppen": true,
+  "max_platser": 100,
+  "visa_platser_kvar": true,
+  "sista_anmalan": "2027-03-19",
+  "vantelista": true,
+  "extra_fragor": [
+    {
+      "fraga": "Jag kommer som ledare",
+      "typ": "kryssruta",
+      "alternativ": [],
+      "obligatorisk": false
+    }
+  ],
+  "samtycke_text": "Jag godkänner att Höglidenkyrkan sparar mina uppgifter, inklusive specialkost/allergier, för att planera konferensen. Uppgifterna raderas 30 dagar efter konferensen.",
+  "radera_efter_dagar": 30,
+  "notifiera": "info@hoglidenkyrkan.se",
+  "bekraftelse_amne": "Du är anmäld till {event}!",
+  "bekraftelse_text": "Hej {fornamn}!\n\nTack för din anmälan till **{event}**, {datum} i Höglidenkyrkan, Hudiksvall. Vi ser fram emot att ses!\n\n**Betalning:** {pris}\n\nVi skickar en påminnelse en vecka innan och en packlista några dagar innan konferensen.\n\nKan du inte komma? Avboka här: {avboka}\n\nVarma hälsningar,\nHöglidenkyrkan",
+  "vantelista_amne": "Du står på väntelistan till {event}",
+  "vantelista_text": "Hej {fornamn}!\n\n{event} är fullbokad just nu, men du står på väntelistan. Om en plats blir ledig får du ett mejl direkt.\n\nVill du lämna väntelistan? Klicka här: {avboka}\n\nVarma hälsningar,\nHöglidenkyrkan",
+  "plats_ledig_amne": "Du har fått en plats på {event}!",
+  "plats_ledig_text": "Hej {fornamn}!\n\nEn plats har blivit ledig och den är din – välkommen till **{event}**, {datum}!\n\n**Betalning:** {pris}\n\nKan du inte komma? Avboka här så att någon annan får platsen: {avboka}\n\nVarma hälsningar,\nHöglidenkyrkan",
+  "utskick": [
+    {
+      "id": "paminnelse",
+      "dagar_fore": 7,
+      "amne": "En vecka kvar till {event}!",
+      "text": "Hej {fornamn}!\n\nNu är det bara en vecka kvar till **{event}**. Vi startar fredag med incheckning – mer info och packlista kommer några dagar innan.\n\nKan du inte komma? Avboka gärna här så att någon på väntelistan får din plats: {avboka}\n\nVi ses!\nHöglidenkyrkan"
+    },
+    {
+      "id": "packlista",
+      "dagar_fore": 3,
+      "amne": "Packlista inför {event}",
+      "text": "Hej {fornamn}!\n\nSnart ses vi! Här är packlistan:\n\n- Liggunderlag eller madrass\n- Sovsäck eller täcke och kudde\n- Necessär och handduk\n- Bibel och anteckningsbok\n- Bekväma kläder och inneskor\n- Pengar till konferensavgiften (betalas på plats)\n\nIncheckningen öppnar på fredagen. Välkommen!\n\nHöglidenkyrkan"
+    }
+  ],
+  "tema": "ung",
+  "logga": "/img/uploads/risen-rc27.png",
+  "instagram": "https://www.instagram.com/risenconference",
+  "slagord": [
+    "Lovsång",
+    "Smågrupper",
+    "Unplugged",
+    "Tävlingar",
+    "Workshops",
+    "Kvällsfika",
+    "Häng"
+  ],
+  "intro_rubrik": "Tre dagar. Skönt häng. En Gud som är på riktigt.",
+  "hojdpunkter": [
+    {
+      "rubrik": "Gudstjänster",
+      "text": "Lovsång på hög volym och undervisning som landar i vardagen."
+    },
+    {
+      "rubrik": "Smågrupper",
+      "text": "Prata på riktigt om tro, liv och allt där emellan."
+    },
+    {
+      "rubrik": "Seminarier & workshops",
+      "text": "Gå djupare i det du är nyfiken på – och testa något nytt."
+    },
+    {
+      "rubrik": "Unplugged",
+      "text": "Sena kvällar, akustiskt och nära."
+    },
+    {
+      "rubrik": "Tävlingar",
+      "text": "Lagkänsla, kaos och garanterade skratt."
+    },
+    {
+      "rubrik": "Häng & kvällsfika",
+      "text": "Tid att lära känna nya vänner – och fika mer än du tror är möjligt."
+    }
+  ],
+  "bilder": [
+    {
+      "bild": "/img/uploads/risen-lovsang.jpg",
+      "alt": "Ungdomar med händerna lyfta i lovsång"
+    },
+    {
+      "bild": "/img/uploads/omoss.jpg",
+      "alt": "Lovsång på scen i Höglidenkyrkan"
+    },
+    {
+      "bild": "/img/uploads/risen-farg.jpg",
+      "alt": "Färgexplosion i blått och orange"
+    }
+  ],
+  "schema_rubrik": "Så ser helgen ut",
+  "schema_info": "Schemat för RC27 släpps snart. Så här såg helgen ut förra året:",
+  "schema": [
+    {
+      "dag": "Fredag",
+      "rader": "14.30 Incheckning\n15.15 Fika + häng\n16.00 Informationsmöte\n16.30 Gemensam aktivitet\n18.00 Middag\n20.00 Kvällsgudstjänst\n21.15 Smågrupper\n22.00 Kvällsfika + häng\n22.30 Unplugged\n23.15 Tävlingar\n00.30 Tyst"
+    },
+    {
+      "dag": "Lördag",
+      "rader": "08.30 Frukost\n09.45 Smågrupper\n10.00 Morgongudstjänst\n11.15 Seminarium\n12.30 Lunch\n13.45 Kreativt häng\n15.15 Mellis\n16.00 Workshop\n18.30 Middag\n20.00 Kvällsgudstjänst\n21.30 Smågrupper\n22.00 Kvällsfika + häng\n22.30 Unplugged\n23.15 Tävlingar\n01.00 Tyst"
+    },
+    {
+      "dag": "Söndag",
+      "rader": "08.30 Frukost\n09.30 Städning\n11.00 Gudstjänst"
+    }
+  ],
+  "medverkande_text": "Talare och lovsångsteam för RC27 presenteras här under vintern. Följ @risenconference så missar du inget.",
+  "medverkande": [],
+  "faq": [
+    {
+      "fraga": "Vem kan komma?",
+      "svar": "Alla som går i högstadiet eller gymnasiet. Ta gärna med en kompis!"
+    },
+    {
+      "fraga": "Vad kostar det?",
+      "svar": "Konferensavgiften betalas på plats när du checkar in. Priset meddelas här så snart det är klart."
+    },
+    {
+      "fraga": "Kan jag komma som ledare?",
+      "svar": "Ja! Kryssa i ”Jag kommer som ledare” när du anmäler dig."
+    },
+    {
+      "fraga": "Jag har allergier eller äter specialkost – hur gör jag?",
+      "svar": "Skriv det i anmälan, så ser köket till att det finns mat som fungerar för dig."
+    },
+    {
+      "fraga": "Jag kan inte komma ändå – hur avbokar jag?",
+      "svar": "Använd avbokningslänken i bekräftelsemejlet. Då går platsen vidare till någon på väntelistan."
+    }
+  ],
+  "kategori": "unga"
+}

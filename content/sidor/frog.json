@@ -1,0 +1,30 @@
+{
+  "titel": "FROG – barnverksamhet i Hudiksvall för åk 3–6",
+  "rubrik": "FROG",
+  "beskrivning": "FROG är Höglidenkyrkans barnverksamhet i Hudiksvall för åk 3–6: fredagskvällar med lekar, fika, aktiviteter och andakt. Vårterminen startar 12 februari.",
+  "toppbild": "/img/uploads/frog.jpg",
+  "ingress": "För dig som går i årskurs 3–6. Varannan fredag kl. 18.00–20.00.",
+  "fakta": [
+    "Åk 3–6",
+    "Varannan fredag",
+    "18.00–20.00",
+    "Ta med kompisar!"
+  ],
+  "text": "**Varje FROG-kväll blir det fika, aktiviteter och andakt – och självklart får man ta med sig massor av kompisar!**\n\n## FROG och tacokväll\n\nNågra fredagar blir det lite extra fredagsmys när FROG och tacokväll kombineras. Då är alla välkomna – syskon och kompisar i alla åldrar, föräldrar och andra vuxna. FROG-ledarna tar emot i entrén, ordnar aktiviteter och andakt. Maten serveras kl. 18.00, så ni behöver inte äta middag hemma.\n\n## Kontakt\n\nFrågor eller funderingar? Kontakta Rebecca Holmström, [076-027 42 16](tel:+46760274216).",
+  "formular": "",
+  "sidokort": [
+    {
+      "rubrik": "Tack för en fin höst!",
+      "text": "Vi har haft julavslutning för den här terminen. **Vårterminen startar fredag 12 februari kl 18.00** – fler datum kommer i kalendern.",
+      "knapp_text": "",
+      "knapp_lank": ""
+    },
+    {
+      "rubrik": "Kommande FROG-kvällar",
+      "text": "Alla datum finns i kalendern. Filtrera på *Barn*.",
+      "knapp_text": "Visa i kalendern",
+      "knapp_lank": "/kalender/#barn"
+    }
+  ],
+  "galleri": []
+}

@@ -1,0 +1,10 @@
+name = "hoglidenkyrkan-utskick"
+main = "index.js"
+compatibility_date = "2026-11-01"
+
+[triggers]
+crons = ["0 7 * * *"]   # varje dag kl. 07.00 UTC (08.00/09.00 svensk tid)
+
+[vars]
+SITE_URL = "https://www.hoglidenkyrkan.se"
+# CRON_SECRET sätts som hemlighet: npx wrangler secret put CRON_SECRET

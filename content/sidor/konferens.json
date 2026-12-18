@@ -1,0 +1,36 @@
+{
+  "titel": "Hyra konferenslokal i Hudiksvall – möten och event",
+  "rubrik": "Hyra konferenslokal i Hudiksvall",
+  "beskrivning": "Hyr lokal i Hudiksvall på Högliden: stor sal för 350 personer med ljud, ljus och storbildsskärm, mindre mötesrum, kök och café. Hiss och gratis parkering.",
+  "toppbild": "/img/uploads/konf1.jpg",
+  "ingress": "Med utsikt över Hudiksvall vågar vi säga att vi erbjuder stans vackraste läge.",
+  "fakta": [
+    "Stora salen: 350 pers.",
+    "Hiss",
+    "RWC",
+    "Gratis parkering",
+    "Dusch",
+    "Kök & café",
+    "Naturnära"
+  ],
+  "text": "**Välkommen till Höglidenkyrkan Konferens & Event. Med öppna, ljusa lokaler på Högliden erbjuder vi en av stadens bästa konferensanläggningar.**\n\nDen stora salen rymmer 350 personer och har professionell ljudanläggning, ljussättning och presentation på storbildsskärm. Vi har även mindre konferenssalar i olika storlekar, och lokalerna kan anpassas efter behov. Servering och café finns, liksom samtalsrum.\n\n## Faciliteter",
+  "formular": "konferens",
+  "sidokort": [],
+  "galleri": [
+    {
+      "bild": "/img/uploads/konf1.jpg",
+      "alt": "Höglidenkyrkan från ovan med utsikt över Hudiksvall"
+    },
+    {
+      "bild": "/img/uploads/konf2.jpg",
+      "alt": "Stora salen"
+    },
+    {
+      "bild": "/img/uploads/konf3.jpg",
+      "alt": "Lounge i entrén"
+    }
+  ],
+  "fakta_efter_text": true,
+  "formular_rubrik": "Förfrågan och bokning",
+  "formular_text": "Berätta om ert event – datum, antal personer och behov – så återkommer vi."
+}

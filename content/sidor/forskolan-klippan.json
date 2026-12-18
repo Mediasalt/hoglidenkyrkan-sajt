@@ -1,0 +1,43 @@
+{
+  "titel": "Förskolan Klippan – förskola i Hudiksvall",
+  "rubrik": "Förskolan Klippan",
+  "beskrivning": "Förskolan Klippan är en fristående förskola på Högliden i Hudiksvall för barn 1–5 år. Trygghet, omsorg och skogen som granne. Ansök om plats via kommunen.",
+  "toppbild": "/img/uploads/klippan1.jpg",
+  "ingress": "En stadig grund – trygghet, omsorg och lärande med skogen som granne.",
+  "fakta": [
+    "35 platser",
+    "1–5 år",
+    "Pärlan & Hjärtat",
+    "Sedan 2009"
+  ],
+  "text": "**Välkommen till förskolan Klippan! Vi startade hösten 2009 med 12 barn och har i dag plats för 35 barn på två avdelningar: Pärlan för 1–2-åringar och Hjärtat för 3–5-åringar.**\n\n## Värdegrund\n\nTrygghet och omsorg är viktigt för oss. Vi bygger vår värdegrund på de kristna värderingarna: att vara mot andra som man själv vill bli behandlad, att visa kärlek och att vara en bra kompis.\n\n## Vår personal\n\nPersonalen är välutbildad och har lång erfarenhet av skola och barnomsorg. Vi är fyra förskollärare, fyra barnskötare och en förskolechef, med målet att erbjuda det bästa av omsorg, trygghet och lärmiljö.\n\n## Vad händer hos oss?\n\nVarje vecka har barnen utelek och skogslek, bamsegympa eller skogsutflykt för 4–5-åringar. Vi har språksamlingar och ”sjunggung” – en musik- och rytmiksamling där vi spelar, sjunger och ramsar. Förutom frukost och mellanmål äter vi en god lunch från Matbiten varje dag, och vi läser massor av böcker från vårt eget lilla bibliotek.\n\n## Lokaler och utemiljö\n\nLokalerna har fått ny färg invändigt under 2025 och 2026. Sommaren 2026 fick utegården ett lyft med ny asfalt, bättre solskydd och ett trädäck.",
+  "formular": "",
+  "sidokort": [
+    {
+      "rubrik": "Ansök om plats",
+      "text": "Klippan är öppen för alla. Ansökan sker via Hudiksvalls kommun.",
+      "knapp_text": "Ansök hos kommunen",
+      "knapp_lank": "https://www.hudiksvall.se/Sidor/Barn-och-utbildning/Forskola/Vara-forskolor/Fristaende-forskolor/Klippans-forskola.html"
+    },
+    {
+      "rubrik": "Kontakt",
+      "text": "Rektor Lotta Karlsson  \n[klippan@hoglidenkyrkan.se](mailto:klippan@hoglidenkyrkan.se)",
+      "knapp_text": "",
+      "knapp_lank": ""
+    }
+  ],
+  "galleri": [
+    {
+      "bild": "/img/uploads/klippan1.jpg",
+      "alt": "Entrén till avdelningen Hjärtat"
+    },
+    {
+      "bild": "/img/uploads/klippan2.jpg",
+      "alt": "Förskolans utegård med skogen som granne"
+    },
+    {
+      "bild": "/img/uploads/klippan3.jpg",
+      "alt": "Rummet Stjärnan på avdelningen Pärlan"
+    }
+  ]
+}

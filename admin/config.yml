@@ -1,0 +1,1942 @@
+# Skapas av tools/generera-admin.py – ändra där, inte här.
+backend:
+  name: github
+  repo: Mediasalt/hoglidenkyrkan-sajt
+  branch: main
+  base_url: https://DIN-OAUTH-PROXY.workers.dev
+  commit_messages:
+    create: Skapa {{collection}} ”{{slug}}”
+    update: Uppdatera {{collection}} ”{{slug}}”
+    delete: Ta bort {{collection}} ”{{slug}}”
+    uploadMedia: Ladda upp ”{{path}}”
+    deleteMedia: Ta bort ”{{path}}”
+locale: sv
+site_url: https://www.hoglidenkyrkan.se
+display_url: https://www.hoglidenkyrkan.se
+logo_url: /img/logo.png
+media_folder: src/static/img/uploads
+public_folder: /img/uploads
+collections:
+- name: kalender
+  label: Kalender
+  editor:
+    preview: false
+  files:
+  - name: kalender
+    label: Kalender – gudstjänster och händelser
+    file: data/kalender.json
+    format: json
+    fields:
+    - name: veckovis
+      label: Återkommande (varje/varannan vecka)
+      widget: list
+      required: false
+      label_singular: återkommande händelse
+      collapsed: true
+      summary: '{{fields.dag}} {{fields.tid}} – {{fields.titel}}'
+      fields:
+      - name: titel
+        label: Titel
+        widget: string
+      - name: kategori
+        label: Kategori
+        widget: select
+        options: &id001
+        - label: Gudstjänst
+          value: gudstjanst
+        - label: Barn
+          value: barn
+        - label: Unga
+          value: unga
+        - label: Bön
+          value: bon
+        - label: Övrigt
+          value: ovrigt
+      - name: dag
+        label: Veckodag
+        widget: select
+        options:
+        - måndag
+        - tisdag
+        - onsdag
+        - torsdag
+        - fredag
+        - lördag
+        - söndag
+      - name: tid
+        label: Starttid (tt:mm)
+        widget: string
+        pattern: &id002
+        - ^([01]\d|2[0-3]):[0-5]\d$
+        - Skriv tiden som tt:mm, t.ex. 11:00
+      - name: slut
+        label: Sluttid (valfritt, tt:mm)
+        widget: string
+        required: false
+      - name: plats
+        label: Plats
+        widget: select
+        options: &id003
+        - label: Höglidenkyrkan
+          value: hoglidenkyrkan
+        - label: Baptistkyrkan
+          value: baptistkyrkan
+        - label: Jakobs kyrka
+          value: jakobskyrkan
+      - name: beskrivning
+        label: Beskrivning (gäller alla tillfällen)
+        widget: text
+        required: false
+      - name: manadsinfo
+        label: Info första tillfället varje månad (t.ex. Nattvard)
+        widget: string
+        required: false
+      - name: intervall
+        label: Hur ofta
+        widget: select
+        default: 1
+        options:
+        - label: Varje vecka
+          value: 1
+        - label: Varannan vecka
+          value: 2
+      - name: fran
+        label: Första datum
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+        picker_utc: true
+      - name: till
+        label: Sista datum (tomt = tills vidare)
+        widget: datetime
+        required: false
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+        picker_utc: true
+      - name: andringar
+        label: Detaljer för enskilda datum (predikan, lovsång, info, inställt …)
+        widget: list
+        required: false
+        label_singular: datum
+        collapsed: true
+        hint: Lägg till ett datum och fyll bara i det som gäller just den dagen. Tomma fält = som vanligt.
+        summary: '{{fields.datum}} {{fields.predikan}}'
+        fields:
+        - name: datum
+          label: Datum
+          widget: datetime
+          format: YYYY-MM-DD
+          date_format: YYYY-MM-DD
+          time_format: false
+          picker_utc: true
+        - name: predikan
+          label: Predikan (vem)
+          widget: string
+          required: false
+        - name: lovsang
+          label: Lovsång (vem)
+          widget: string
+          required: false
+        - name: info
+          label: Info för just denna dag (t.ex. Nattvard, Barnvälsignelse)
+          widget: string
+          required: false
+        - name: titel
+          label: Annan titel denna dag
+          widget: string
+          required: false
+        - name: tid
+          label: Annan starttid denna dag (tt:mm)
+          widget: string
+          required: false
+        - name: beskrivning
+          label: Annan beskrivning denna dag
+          widget: text
+          required: false
+        - name: installt
+          label: Inställd (visas överstruken)
+          widget: boolean
+          required: false
+          default: false
+        - name: dolj
+          label: Dölj helt (t.ex. lov/uppehåll)
+          widget: boolean
+          required: false
+          default: false
+    - name: handelser
+      label: Enstaka händelser
+      widget: list
+      required: false
+      label_singular: händelse
+      collapsed: true
+      summary: '{{fields.datum}} {{fields.tid}} – {{fields.titel}}'
+      fields:
+      - name: titel
+        label: Titel
+        widget: string
+      - name: kategori
+        label: Kategori
+        widget: select
+        options: *id001
+      - name: datum
+        label: Datum
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+        picker_utc: true
+      - name: tid
+        label: Starttid (tt:mm)
+        widget: string
+        pattern: *id002
+      - name: slut
+        label: Sluttid (valfritt, tt:mm)
+        widget: string
+        required: false
+      - name: plats
+        label: Plats
+        widget: select
+        options: *id003
+      - name: predikan
+        label: Predikan (vem)
+        widget: string
+        required: false
+      - name: lovsang
+        label: Lovsång (vem)
+        widget: string
+        required: false
+      - name: info
+        label: Kort info
+        widget: string
+        required: false
+      - name: beskrivning
+        label: Beskrivning
+        widget: text
+        required: false
+      - name: lank
+        label: Länk för mer info (t.ex. /alpha/)
+        widget: string
+        required: false
+      - name: installt
+        label: Inställd
+        widget: boolean
+        required: false
+        default: false
+- name: aktuellt
+  label: Aktuellt (nyheter)
+  label_singular: nyhet
+  folder: content/aktuellt
+  create: true
+  extension: json
+  format: json
+  slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+  identifier_field: titel
+  summary: '{{datum}} – {{titel}}'
+  sortable_fields:
+  - datum
+  - titel
+  editor:
+    preview: false
+  fields:
+  - name: titel
+    label: Rubrik
+    widget: string
+  - name: datum
+    label: Datum
+    widget: datetime
+    format: YYYY-MM-DD
+    date_format: YYYY-MM-DD
+    time_format: false
+    picker_utc: true
+  - name: ingress
+    label: Kort sammanfattning (visas i listor)
+    widget: text
+    required: false
+  - name: bild
+    label: Bild (valfritt)
+    widget: image
+    required: false
+    choose_url: false
+    hint: Stora foton går bra – de krymps automatiskt.
+  - name: text
+    label: Text
+    widget: markdown
+    required: false
+    buttons: &id004
+    - bold
+    - italic
+    - link
+    - heading-two
+    - heading-three
+    - bulleted-list
+    - numbered-list
+    - quote
+    editor_components: &id005 []
+    modes: &id006
+    - rich_text
+    - raw
+  - name: visa_pa_startsidan
+    label: Visa på startsidan
+    widget: boolean
+    required: false
+    default: true
+  - name: visa_till
+    label: Visa på startsidan till och med (valfritt)
+    widget: datetime
+    required: false
+    format: YYYY-MM-DD
+    date_format: YYYY-MM-DD
+    time_format: false
+    picker_utc: true
+- name: anmalan
+  label: Event med anmälan
+  label_singular: event med anmälan
+  folder: content/anmalan
+  create: true
+  extension: json
+  format: json
+  identifier_field: adress
+  slug: '{{slug}}'
+  summary: '{{rubrik}} ({{datum_fran}})'
+  editor:
+    preview: false
+  description: Konferenser och läger där man anmäler sig på sajten, t.ex. Risen Conference. Varje event får en egen sida och syns i kalendern.
+  fields:
+  - name: adress
+    label: Sidans adress
+    widget: string
+    pattern:
+    - ^[a-z0-9-]+$
+    - Bara små bokstäver a–z, siffror och bindestreck
+    hint: Blir hoglidenkyrkan.se/<adress>/ – t.ex. risen. Ändra inte när anmälan har öppnat.
+  - &id007
+    name: titel
+    label: Sidtitel (visas i Google och webbläsarfliken)
+    widget: string
+  - &id008
+    name: beskrivning
+    label: Beskrivning för Google (1–2 meningar)
+    widget: text
+    required: false
+    hint: Kort sammanfattning som visas under länken i sökresultaten.
+  - name: rubrik
+    label: Stor rubrik
+    widget: string
+  - name: underrubrik
+    label: Text under rubriken
+    widget: string
+    required: false
+  - name: toppbild
+    label: Toppbild
+    widget: image
+    required: false
+    choose_url: false
+    hint: Stora foton går bra – de krymps automatiskt.
+  - name: datum_fran
+    label: Första dag
+    widget: datetime
+    format: YYYY-MM-DD
+    date_format: YYYY-MM-DD
+    time_format: false
+    picker_utc: true
+  - name: datum_till
+    label: Sista dag
+    widget: datetime
+    required: false
+    format: YYYY-MM-DD
+    date_format: YYYY-MM-DD
+    time_format: false
+    picker_utc: true
+  - name: starttid
+    label: Starttid första dagen (tt:mm)
+    widget: string
+    required: false
+    pattern: *id002
+  - name: plats
+    label: Plats
+    widget: select
+    required: false
+    options: *id003
+    default: hoglidenkyrkan
+  - name: kategori
+    label: Kategori i kalendern
+    widget: select
+    required: false
+    options: *id001
+    default: unga
+  - name: pris
+    label: Pris/betalning (visas på sidan och i mejl)
+    widget: string
+    required: false
+  - &id009
+    name: fakta
+    label: Faktaetiketter (korta, t.ex. "Åk 3–6")
+    widget: list
+    required: false
+    allow_add: true
+  - name: text
+    label: Text om eventet
+    widget: markdown
+    required: false
+    buttons: *id004
+    editor_components: *id005
+    modes: *id006
+  - name: tema
+    label: Utseende
+    widget: select
+    required: false
+    default: standard
+    options:
+    - label: Som resten av sajten
+      value: standard
+    - label: Ungdomligt (mörk scen, neongul accent)
+      value: ung
+  - name: logga
+    label: Logga (ungdomligt utseende)
+    widget: image
+    required: false
+    choose_url: false
+    hint: Stora foton går bra – de krymps automatiskt.
+  - name: instagram
+    label: Instagram-länk
+    widget: string
+    required: false
+  - name: slagord
+    label: Rullande ord under toppbilden
+    widget: list
+    required: false
+  - name: intro_rubrik
+    label: Stor rubrik bredvid texten
+    widget: string
+    required: false
+  - name: hojdpunkter
+    label: Höjdpunkter (rutor)
+    widget: list
+    required: false
+    collapsed: true
+    summary: '{{fields.rubrik}}'
+    fields:
+    - name: rubrik
+      label: Rubrik
+      widget: string
+      required: false
+    - name: text
+      label: Kort text
+      widget: text
+      required: false
+  - name: bilder
+    label: Bildrad (tre bilder passar bäst)
+    widget: list
+    required: false
+    collapsed: true
+    summary: '{{fields.alt}}'
+    fields:
+    - name: bild
+      label: Bild
+      widget: image
+      required: false
+      choose_url: false
+      hint: Stora foton går bra – de krymps automatiskt.
+    - name: alt
+      label: Bildbeskrivning
+      widget: string
+      required: false
+  - name: schema_rubrik
+    label: Schema – rubrik
+    widget: string
+    required: false
+  - name: schema_info
+    label: Schema – text ovanför
+    widget: string
+    required: false
+  - name: schema
+    label: Schema per dag
+    widget: list
+    required: false
+    collapsed: true
+    summary: '{{fields.dag}}'
+    fields:
+    - name: dag
+      label: Dag (t.ex. Fredag)
+      widget: string
+      required: false
+    - name: rader
+      label: En rad per punkt, t.ex. "18.00 Middag"
+      widget: text
+      required: false
+  - name: medverkande_text
+    label: Medverkande – text
+    widget: text
+    required: false
+  - name: medverkande
+    label: Medverkande
+    widget: list
+    required: false
+    collapsed: true
+    summary: '{{fields.namn}}'
+    fields:
+    - name: namn
+      label: Namn
+      widget: string
+      required: false
+    - name: text
+      label: Kort presentation
+      widget: text
+      required: false
+    - name: bild
+      label: Bild
+      widget: image
+      required: false
+      choose_url: false
+      hint: Stora foton går bra – de krymps automatiskt.
+  - name: faq
+    label: Frågor & svar
+    widget: list
+    required: false
+    collapsed: true
+    summary: '{{fields.fraga}}'
+    fields:
+    - name: fraga
+      label: Fråga
+      widget: string
+      required: false
+    - name: svar
+      label: Svar
+      widget: markdown
+      required: false
+      buttons: *id004
+      editor_components: *id005
+      modes: *id006
+  - name: anmalan_oppen
+    label: Anmälan öppen
+    widget: boolean
+    required: false
+    default: true
+  - name: max_platser
+    label: Max antal deltagare (tomt = obegränsat)
+    widget: number
+    required: false
+    value_type: int
+    min: 1
+  - name: visa_platser_kvar
+    label: Visa hur många platser som är kvar
+    widget: boolean
+    required: false
+    default: true
+  - name: sista_anmalan
+    label: Sista anmälningsdag
+    widget: datetime
+    required: false
+    format: YYYY-MM-DD
+    date_format: YYYY-MM-DD
+    time_format: false
+    picker_utc: true
+  - name: vantelista
+    label: Väntelista när det är fullt
+    widget: boolean
+    required: false
+    default: true
+  - name: extra_fragor
+    label: Extra frågor i anmälan
+    widget: list
+    required: false
+    label_singular: fråga
+    collapsed: true
+    summary: '{{fields.fraga}}'
+    hint: Namn, e-post, telefon, församling och specialkost/allergier finns alltid med.
+    fields:
+    - name: fraga
+      label: Fråga
+      widget: string
+    - name: typ
+      label: Typ
+      widget: select
+      required: false
+      default: kryssruta
+      options:
+      - label: Kryssruta (ja/nej)
+        value: kryssruta
+      - label: Kort textsvar
+        value: text
+      - label: Välj ett alternativ
+        value: val
+    - name: alternativ
+      label: Alternativ (för "Välj ett alternativ")
+      widget: list
+      required: false
+    - name: obligatorisk
+      label: Måste besvaras
+      widget: boolean
+      required: false
+      default: false
+  - name: samtycke_text
+    label: Samtyckestext (måste kryssas i)
+    widget: text
+  - name: radera_efter_dagar
+    label: Radera anmälningarna så här många dagar efter eventet
+    widget: number
+    required: false
+    value_type: int
+    default: 30
+    min: 1
+  - name: notifiera
+    label: Skicka kopia av varje anmälan till
+    widget: string
+    required: false
+    default: info@hoglidenkyrkan.se
+  - name: bekraftelse_amne
+    label: Bekräftelsemejl – ämne
+    widget: string
+  - name: bekraftelse_text
+    label: Bekräftelsemejl – text
+    widget: text
+    hint: Du kan använda {fornamn}, {namn}, {event}, {datum}, {pris} och {avboka} (avbokningslänk). **fetstil** och punktlistor med - fungerar.
+  - name: vantelista_amne
+    label: Väntelista – ämne
+    widget: string
+    required: false
+  - name: vantelista_text
+    label: Väntelista – text
+    widget: text
+    required: false
+    hint: Du kan använda {fornamn}, {namn}, {event}, {datum}, {pris} och {avboka} (avbokningslänk). **fetstil** och punktlistor med - fungerar.
+  - name: plats_ledig_amne
+    label: Plats ledig (flyttad från väntelistan) – ämne
+    widget: string
+    required: false
+  - name: plats_ledig_text
+    label: Plats ledig – text
+    widget: text
+    required: false
+    hint: Du kan använda {fornamn}, {namn}, {event}, {datum}, {pris} och {avboka} (avbokningslänk). **fetstil** och punktlistor med - fungerar.
+  - name: utskick
+    label: Automatiska utskick före eventet
+    widget: list
+    required: false
+    label_singular: utskick
+    collapsed: true
+    summary: '{{fields.dagar_fore}} dagar före – {{fields.amne}}'
+    hint: Skickas automatiskt till alla bekräftade deltagare. Den som anmäler sig sent får utskicket direkt.
+    fields:
+    - name: id
+      label: Kortnamn (unikt, t.ex. paminnelse)
+      widget: string
+      pattern:
+      - ^[a-z0-9-]+$
+      - Bara a–z, siffror och bindestreck
+    - name: dagar_fore
+      label: Antal dagar före första dagen
+      widget: number
+      value_type: int
+      min: 0
+    - name: amne
+      label: Ämne
+      widget: string
+    - name: text
+      label: Text
+      widget: text
+      hint: Du kan använda {fornamn}, {namn}, {event}, {datum}, {pris} och {avboka} (avbokningslänk). **fetstil** och punktlistor med - fungerar.
+- name: sidor
+  label: Sidor
+  editor:
+    preview: false
+  files:
+  - name: startsida
+    label: Startsidan
+    file: content/sidor/startsida.json
+    fields:
+    - *id007
+    - *id008
+    - name: toppbild
+      label: Toppbild
+      widget: image
+      required: false
+      choose_url: false
+      hint: Stora foton går bra – de krymps automatiskt.
+    - name: toppbild_alt
+      label: Toppbildens beskrivning
+      widget: string
+      required: false
+    - name: rubrik
+      label: Stor rubrik
+      widget: string
+    - name: underrubrik
+      label: Underrubrik
+      widget: string
+      required: false
+    - name: knappar
+      label: Knappar i toppbilden
+      widget: list
+      required: false
+      max: 3
+      summary: '{{fields.text}}'
+      fields:
+      - name: text
+        label: Text
+        widget: string
+        required: false
+      - name: lank
+        label: Länk
+        widget: string
+        required: false
+      - name: ikon
+        label: Ikon
+        widget: select
+        required: false
+        options:
+        - label: Frågetecken
+          value: q
+        - label: Kalender
+          value: cal
+        - label: Spela
+          value: play
+        - label: Hjärta
+          value: heart
+        - label: Pil
+          value: arrow
+    - name: utvalt
+      label: Utvald händelse (stor inbjudan under toppbilden)
+      widget: object
+      required: false
+      collapsed: false
+      hint: Visas på startsidan fram till och med datumet och försvinner sedan av sig själv. Kryssa ur "Visa" för att dölja.
+      fields:
+      - name: visa
+        label: Visa
+        widget: boolean
+        required: false
+        default: true
+      - name: etikett
+        label: Liten etikett (t.ex. Välkommen, Inbjudan)
+        widget: string
+        required: false
+      - name: rubrik
+        label: Rubrik
+        widget: string
+        required: false
+      - name: datum
+        label: Datum
+        widget: datetime
+        required: false
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+        picker_utc: true
+      - name: tid
+        label: Starttid (tt:mm)
+        widget: string
+        required: false
+      - name: slut
+        label: Sluttid (valfritt)
+        widget: string
+        required: false
+      - name: plats
+        label: Plats
+        widget: select
+        required: false
+        options: *id003
+        default: hoglidenkyrkan
+      - name: text
+        label: Text
+        widget: markdown
+        required: false
+        buttons: *id004
+        editor_components: *id005
+        modes: *id006
+      - name: bild
+        label: Bild (valfritt)
+        widget: image
+        required: false
+        choose_url: false
+        hint: Stora foton går bra – de krymps automatiskt.
+      - name: bild_som_bakgrund
+        label: Använd bilden som bakgrund (passar ljusa bilder med luft till höger)
+        widget: boolean
+        required: false
+        default: true
+      - name: knapp_text
+        label: Knapptext (valfritt)
+        widget: string
+        required: false
+      - name: knapp_lank
+        label: Knappens länk (valfritt)
+        widget: string
+        required: false
+    - name: tagline
+      label: Stor text under toppbilden
+      widget: text
+      required: false
+    - name: intro
+      label: Välkomsttext
+      widget: text
+      required: false
+    - name: kalender_rubrik
+      label: Rubrik för kalenderdelen
+      widget: string
+      required: false
+    - name: puff
+      label: Puff (stor bild + text, t.ex. Alpha)
+      widget: object
+      required: false
+      collapsed: true
+      fields:
+      - name: etikett
+        label: Liten etikett
+        widget: string
+        required: false
+      - name: rubrik
+        label: Rubrik
+        widget: string
+        required: false
+      - name: text
+        label: Text
+        widget: text
+        required: false
+      - name: bild
+        label: Bild
+        widget: image
+        required: false
+        choose_url: false
+        hint: Stora foton går bra – de krymps automatiskt.
+      - name: bild_alt
+        label: Bildbeskrivning
+        widget: string
+        required: false
+      - name: knapp_text
+        label: Knapptext
+        widget: string
+        required: false
+      - name: knapp_lank
+        label: Knappens länk
+        widget: string
+        required: false
+    - name: nasta_steg_rubrik
+      label: Nästa steg – rubrik
+      widget: string
+      required: false
+    - name: nasta_steg_ingress
+      label: Nästa steg – text
+      widget: string
+      required: false
+    - name: rutor
+      label: Bildrutor (FROG, BOOST …)
+      widget: list
+      required: false
+      max: 4
+      collapsed: true
+      summary: '{{fields.text}}'
+      fields:
+      - name: text
+        label: Rubrik
+        widget: string
+        required: false
+      - name: under
+        label: Liten text
+        widget: string
+        required: false
+      - name: lank
+        label: Länk
+        widget: string
+        required: false
+      - name: bild
+        label: Bild
+        widget: image
+        required: false
+        choose_url: false
+        hint: Stora foton går bra – de krymps automatiskt.
+      - name: alt
+        label: Bildbeskrivning
+        widget: string
+        required: false
+    - name: gava_text
+      label: Ge en gåva – text
+      widget: text
+      required: false
+    - name: dop_text
+      label: Dop – text
+      widget: text
+      required: false
+    format: json
+  - name: om-oss
+    label: Om oss
+    file: content/sidor/om-oss.json
+    fields:
+    - *id007
+    - *id008
+    - name: rubrik
+      label: Huvudrubrik
+      widget: string
+    - name: toppbild
+      label: Toppbild
+      widget: image
+      required: false
+      choose_url: false
+      hint: Stora foton går bra – de krymps automatiskt.
+    - name: ingress
+      label: Text under rubriken
+      widget: text
+      required: false
+    - name: intro
+      label: Inledning
+      widget: markdown
+      required: false
+      buttons: *id004
+      editor_components: *id005
+      modes: *id006
+    - name: folder_pdf
+      label: Välkomstfolder (PDF)
+      widget: file
+      required: false
+      choose_url: true
+    - name: tro_rubrik
+      label: Vår tro – rubrik
+      widget: string
+      required: false
+    - name: tro
+      label: Vår tro – kort
+      widget: list
+      required: false
+      collapsed: true
+      summary: '{{fields.rubrik}}'
+      fields:
+      - name: rubrik
+        label: Rubrik
+        widget: string
+        required: false
+      - name: vers
+        label: Bibelvers
+        widget: text
+        required: false
+      - name: referens
+        label: Bibelställe
+        widget: string
+        required: false
+      - name: text
+        label: Text
+        widget: markdown
+        required: false
+        buttons: *id004
+        editor_components: *id005
+        modes: *id006
+    - name: varderingar_rubrik
+      label: Värderingar – rubrik
+      widget: string
+      required: false
+    - name: varderingar_intro
+      label: Värderingar – inledning
+      widget: markdown
+      required: false
+      buttons: *id004
+      editor_components: *id005
+      modes: *id006
+    - name: varderingar
+      label: Värderingar
+      widget: list
+      required: false
+      collapsed: true
+      summary: '{{fields.rubrik}}'
+      fields:
+      - name: rubrik
+        label: Värdering
+        widget: string
+        required: false
+      - name: text
+        label: Förklaring
+        widget: markdown
+        required: false
+        buttons: *id004
+        editor_components: *id005
+        modes: *id006
+    - name: historia
+      label: Historia och mission
+      widget: markdown
+      required: false
+      buttons: *id004
+      editor_components: *id005
+      modes: *id006
+    format: json
+  - name: kalender
+    label: Kalendersidan (texter)
+    file: content/sidor/kalender.json
+    fields:
+    - *id007
+    - *id008
+    - name: rubrik
+      label: Huvudrubrik
+      widget: string
+    - name: toppbild
+      label: Toppbild
+      widget: image
+      required: false
+      choose_url: false
+      hint: Stora foton går bra – de krymps automatiskt.
+    - name: ingress
+      label: Text under rubriken
+      widget: text
+      required: false
+    - name: text
+      label: Text under kalendern
+      widget: markdown
+      required: false
+      buttons: *id004
+      editor_components: *id005
+      modes: *id006
+    format: json
+  - name: ge
+    label: Ge en gåva
+    file: content/sidor/ge.json
+    fields:
+    - *id007
+    - *id008
+    - name: rubrik
+      label: Huvudrubrik
+      widget: string
+    - name: toppbild
+      label: Toppbild
+      widget: image
+      required: false
+      choose_url: false
+      hint: Stora foton går bra – de krymps automatiskt.
+    - name: ingress
+      label: Text under rubriken
+      widget: text
+      required: false
+    - name: text
+      label: Text under gåvonumren
+      widget: markdown
+      required: false
+      buttons: *id004
+      editor_components: *id005
+      modes: *id006
+      hint: Swish-, bankgiro- och plusgironummer ändras under Inställningar.
+    format: json
+  - name: resurser
+    label: Resurser
+    file: content/sidor/resurser.json
+    fields:
+    - *id007
+    - *id008
+    - name: rubrik
+      label: Huvudrubrik (H1)
+      widget: string
+    - name: toppbild
+      label: Toppbild
+      widget: image
+      required: false
+      choose_url: false
+      hint: Stora foton går bra – de krymps automatiskt.
+    - name: ingress
+      label: Text under rubriken
+      widget: text
+      required: false
+    - *id009
+    - name: text
+      label: Brödtext
+      widget: markdown
+      required: false
+      buttons: *id004
+      editor_components: *id005
+      modes: *id006
+      hint: 'Tips: ett första stycke i fetstil visas som större ingress.'
+    - name: knapp_text
+      label: Knapp under texten – text
+      widget: string
+      required: false
+    - name: knapp_lank
+      label: Knapp under texten – länk
+      widget: string
+      required: false
+    - &id010
+      name: sidokort
+      label: Rutor i högerspalten
+      widget: list
+      required: false
+      label_singular: ruta
+      collapsed: true
+      summary: '{{fields.rubrik}}'
+      fields:
+      - name: rubrik
+        label: Rubrik
+        widget: string
+        required: false
+      - name: text
+        label: Text
+        widget: markdown
+        required: false
+        buttons: *id004
+        editor_components: *id005
+        modes: *id006
+      - name: knapp_text
+        label: Knapptext (valfritt)
+        widget: string
+        required: false
+      - name: knapp_lank
+        label: Knappens länk (t.ex. /kalender/ eller https://…)
+        widget: string
+        required: false
+    - &id011
+      name: galleri
+      label: Bildgalleri
+      widget: list
+      required: false
+      label_singular: bild
+      collapsed: true
+      summary: '{{fields.alt}}'
+      fields:
+      - name: bild
+        label: Bild
+        widget: image
+        required: false
+        choose_url: false
+        hint: Stora foton går bra – de krymps automatiskt.
+      - name: alt
+        label: Bildbeskrivning (för synskadade och Google)
+        widget: string
+        required: false
+    - name: visa_kommande
+      label: visa_kommande
+      widget: hidden
+      required: false
+      default: false
+    - name: fakta_efter_text
+      label: fakta_efter_text
+      widget: hidden
+      required: false
+      default: false
+    - name: visa_kontaktuppgifter
+      label: visa_kontaktuppgifter
+      widget: hidden
+      required: false
+      default: false
+    - name: filer
+      label: Nedladdningsbara filer
+      widget: list
+      required: false
+      collapsed: true
+      summary: '{{fields.rubrik}}'
+      fields:
+      - name: rubrik
+        label: Rubrik
+        widget: string
+        required: false
+      - name: text
+        label: Beskrivning
+        widget: markdown
+        required: false
+        buttons: *id004
+        editor_components: *id005
+        modes: *id006
+      - name: fil
+        label: Fil (PDF)
+        widget: file
+        required: false
+        choose_url: true
+      - name: knapp_text
+        label: 'Knapptext (standard: Ladda ner (PDF))'
+        widget: string
+        required: false
+    format: json
+  - name: aktuellt-sida
+    label: Aktuellt (listsidan)
+    file: content/sidor/aktuellt.json
+    fields:
+    - *id007
+    - *id008
+    - name: rubrik
+      label: Huvudrubrik
+      widget: string
+    - name: toppbild
+      label: Toppbild
+      widget: image
+      required: false
+      choose_url: false
+      hint: Stora foton går bra – de krymps automatiskt.
+    - name: ingress
+      label: Text under rubriken
+      widget: text
+      required: false
+    format: json
+  - name: ny-har
+    label: Ny här
+    file: content/sidor/ny-har.json
+    fields:
+    - *id007
+    - *id008
+    - name: rubrik
+      label: Huvudrubrik (H1)
+      widget: string
+    - name: toppbild
+      label: Toppbild
+      widget: image
+      required: false
+      choose_url: false
+      hint: Stora foton går bra – de krymps automatiskt.
+    - name: ingress
+      label: Text under rubriken
+      widget: text
+      required: false
+    - *id009
+    - name: text
+      label: Brödtext
+      widget: markdown
+      required: false
+      buttons: *id004
+      editor_components: *id005
+      modes: *id006
+      hint: 'Tips: ett första stycke i fetstil visas som större ingress.'
+    - name: knapp_text
+      label: Knapp under texten – text
+      widget: string
+      required: false
+    - name: knapp_lank
+      label: Knapp under texten – länk
+      widget: string
+      required: false
+    - *id010
+    - *id011
+    - name: visa_kommande
+      label: visa_kommande
+      widget: hidden
+      required: false
+      default: true
+    - name: fakta_efter_text
+      label: fakta_efter_text
+      widget: hidden
+      required: false
+      default: false
+    - name: visa_kontaktuppgifter
+      label: visa_kontaktuppgifter
+      widget: hidden
+      required: false
+      default: false
+    format: json
+  - name: samtal
+    label: Samtal & stöd
+    file: content/sidor/samtal.json
+    fields:
+    - *id007
+    - *id008
+    - name: rubrik
+      label: Huvudrubrik (H1)
+      widget: string
+    - name: toppbild
+      label: Toppbild
+      widget: image
+      required: false
+      choose_url: false
+      hint: Stora foton går bra – de krymps automatiskt.
+    - name: ingress
+      label: Text under rubriken
+      widget: text
+      required: false
+    - *id009
+    - name: text
+      label: Brödtext
+      widget: markdown
+      required: false
+      buttons: *id004
+      editor_components: *id005
+      modes: *id006
+      hint: 'Tips: ett första stycke i fetstil visas som större ingress.'
+    - name: knapp_text
+      label: Knapp under texten – text
+      widget: string
+      required: false
+    - name: knapp_lank
+      label: Knapp under texten – länk
+      widget: string
+      required: false
+    - *id010
+    - *id011
+    - name: formular_rubrik
+      label: Rubrik ovanför formuläret (valfritt)
+      widget: string
+      required: false
+    - name: formular_text
+      label: Text ovanför formuläret (valfritt)
+      widget: text
+      required: false
+    - name: formular
+      label: Formulär
+      widget: hidden
+      required: false
+      default: samtal
+    - name: visa_kommande
+      label: visa_kommande
+      widget: hidden
+      required: false
+      default: false
+    - name: fakta_efter_text
+      label: fakta_efter_text
+      widget: hidden
+      required: false
+      default: false
+    - name: visa_kontaktuppgifter
+      label: visa_kontaktuppgifter
+      widget: hidden
+      required: false
+      default: false
+    format: json
+  - name: nasta-steg
+    label: Ta nästa steg
+    file: content/sidor/nasta-steg.json
+    fields:
+    - *id007
+    - *id008
+    - name: rubrik
+      label: Huvudrubrik (H1)
+      widget: string
+    - name: toppbild
+      label: Toppbild
+      widget: image
+      required: false
+      choose_url: false
+      hint: Stora foton går bra – de krymps automatiskt.
+    - name: ingress
+      label: Text under rubriken
+      widget: text
+      required: false
+    - *id009
+    - name: text
+      label: Brödtext
+      widget: markdown
+      required: false
+      buttons: *id004
+      editor_components: *id005
+      modes: *id006
+      hint: 'Tips: ett första stycke i fetstil visas som större ingress.'
+    - name: knapp_text
+      label: Knapp under texten – text
+      widget: string
+      required: false
+    - name: knapp_lank
+      label: Knapp under texten – länk
+      widget: string
+      required: false
+    - *id010
+    - *id011
+    - name: formular_rubrik
+      label: Rubrik ovanför formuläret (valfritt)
+      widget: string
+      required: false
+    - name: formular_text
+      label: Text ovanför formuläret (valfritt)
+      widget: text
+      required: false
+    - name: formular
+      label: Formulär
+      widget: hidden
+      required: false
+      default: nasta
+    - name: visa_kommande
+      label: visa_kommande
+      widget: hidden
+      required: false
+      default: false
+    - name: fakta_efter_text
+      label: fakta_efter_text
+      widget: hidden
+      required: false
+      default: false
+    - name: visa_kontaktuppgifter
+      label: visa_kontaktuppgifter
+      widget: hidden
+      required: false
+      default: false
+    format: json
+  - name: alpha
+    label: Alpha
+    file: content/sidor/alpha.json
+    fields:
+    - *id007
+    - *id008
+    - name: rubrik
+      label: Huvudrubrik (H1)
+      widget: string
+    - name: toppbild
+      label: Toppbild
+      widget: image
+      required: false
+      choose_url: false
+      hint: Stora foton går bra – de krymps automatiskt.
+    - name: ingress
+      label: Text under rubriken
+      widget: text
+      required: false
+    - *id009
+    - name: text
+      label: Brödtext
+      widget: markdown
+      required: false
+      buttons: *id004
+      editor_components: *id005
+      modes: *id006
+      hint: 'Tips: ett första stycke i fetstil visas som större ingress.'
+    - name: knapp_text
+      label: Knapp under texten – text
+      widget: string
+      required: false
+    - name: knapp_lank
+      label: Knapp under texten – länk
+      widget: string
+      required: false
+    - *id010
+    - *id011
+    - name: formular_rubrik
+      label: Rubrik ovanför formuläret (valfritt)
+      widget: string
+      required: false
+    - name: formular_text
+      label: Text ovanför formuläret (valfritt)
+      widget: text
+      required: false
+    - name: formular
+      label: Formulär
+      widget: hidden
+      required: false
+      default: alpha
+    - name: visa_kommande
+      label: visa_kommande
+      widget: hidden
+      required: false
+      default: false
+    - name: fakta_efter_text
+      label: fakta_efter_text
+      widget: hidden
+      required: false
+      default: false
+    - name: visa_kontaktuppgifter
+      label: visa_kontaktuppgifter
+      widget: hidden
+      required: false
+      default: false
+    format: json
+  - name: frog
+    label: FROG
+    file: content/sidor/frog.json
+    fields:
+    - *id007
+    - *id008
+    - name: rubrik
+      label: Huvudrubrik (H1)
+      widget: string
+    - name: toppbild
+      label: Toppbild
+      widget: image
+      required: false
+      choose_url: false
+      hint: Stora foton går bra – de krymps automatiskt.
+    - name: ingress
+      label: Text under rubriken
+      widget: text
+      required: false
+    - *id009
+    - name: text
+      label: Brödtext
+      widget: markdown
+      required: false
+      buttons: *id004
+      editor_components: *id005
+      modes: *id006
+      hint: 'Tips: ett första stycke i fetstil visas som större ingress.'
+    - name: knapp_text
+      label: Knapp under texten – text
+      widget: string
+      required: false
+    - name: knapp_lank
+      label: Knapp under texten – länk
+      widget: string
+      required: false
+    - *id010
+    - *id011
+    - name: visa_kommande
+      label: visa_kommande
+      widget: hidden
+      required: false
+      default: false
+    - name: fakta_efter_text
+      label: fakta_efter_text
+      widget: hidden
+      required: false
+      default: false
+    - name: visa_kontaktuppgifter
+      label: visa_kontaktuppgifter
+      widget: hidden
+      required: false
+      default: false
+    format: json
+  - name: boost
+    label: BOOST
+    file: content/sidor/boost.json
+    fields:
+    - *id007
+    - *id008
+    - name: rubrik
+      label: Huvudrubrik (H1)
+      widget: string
+    - name: toppbild
+      label: Toppbild
+      widget: image
+      required: false
+      choose_url: false
+      hint: Stora foton går bra – de krymps automatiskt.
+    - name: ingress
+      label: Text under rubriken
+      widget: text
+      required: false
+    - *id009
+    - name: text
+      label: Brödtext
+      widget: markdown
+      required: false
+      buttons: *id004
+      editor_components: *id005
+      modes: *id006
+      hint: 'Tips: ett första stycke i fetstil visas som större ingress.'
+    - name: knapp_text
+      label: Knapp under texten – text
+      widget: string
+      required: false
+    - name: knapp_lank
+      label: Knapp under texten – länk
+      widget: string
+      required: false
+    - *id010
+    - *id011
+    - name: visa_kommande
+      label: visa_kommande
+      widget: hidden
+      required: false
+      default: false
+    - name: fakta_efter_text
+      label: fakta_efter_text
+      widget: hidden
+      required: false
+      default: false
+    - name: visa_kontaktuppgifter
+      label: visa_kontaktuppgifter
+      widget: hidden
+      required: false
+      default: false
+    format: json
+  - name: forskolan-klippan
+    label: Förskolan Klippan
+    file: content/sidor/forskolan-klippan.json
+    fields:
+    - *id007
+    - *id008
+    - name: rubrik
+      label: Huvudrubrik (H1)
+      widget: string
+    - name: toppbild
+      label: Toppbild
+      widget: image
+      required: false
+      choose_url: false
+      hint: Stora foton går bra – de krymps automatiskt.
+    - name: ingress
+      label: Text under rubriken
+      widget: text
+      required: false
+    - *id009
+    - name: text
+      label: Brödtext
+      widget: markdown
+      required: false
+      buttons: *id004
+      editor_components: *id005
+      modes: *id006
+      hint: 'Tips: ett första stycke i fetstil visas som större ingress.'
+    - name: knapp_text
+      label: Knapp under texten – text
+      widget: string
+      required: false
+    - name: knapp_lank
+      label: Knapp under texten – länk
+      widget: string
+      required: false
+    - *id010
+    - *id011
+    - name: visa_kommande
+      label: visa_kommande
+      widget: hidden
+      required: false
+      default: false
+    - name: fakta_efter_text
+      label: fakta_efter_text
+      widget: hidden
+      required: false
+      default: false
+    - name: visa_kontaktuppgifter
+      label: visa_kontaktuppgifter
+      widget: hidden
+      required: false
+      default: false
+    format: json
+  - name: konferens
+    label: Konferens & event
+    file: content/sidor/konferens.json
+    fields:
+    - *id007
+    - *id008
+    - name: rubrik
+      label: Huvudrubrik (H1)
+      widget: string
+    - name: toppbild
+      label: Toppbild
+      widget: image
+      required: false
+      choose_url: false
+      hint: Stora foton går bra – de krymps automatiskt.
+    - name: ingress
+      label: Text under rubriken
+      widget: text
+      required: false
+    - *id009
+    - name: text
+      label: Brödtext
+      widget: markdown
+      required: false
+      buttons: *id004
+      editor_components: *id005
+      modes: *id006
+      hint: 'Tips: ett första stycke i fetstil visas som större ingress.'
+    - name: knapp_text
+      label: Knapp under texten – text
+      widget: string
+      required: false
+    - name: knapp_lank
+      label: Knapp under texten – länk
+      widget: string
+      required: false
+    - *id010
+    - *id011
+    - name: formular_rubrik
+      label: Rubrik ovanför formuläret (valfritt)
+      widget: string
+      required: false
+    - name: formular_text
+      label: Text ovanför formuläret (valfritt)
+      widget: text
+      required: false
+    - name: formular
+      label: Formulär
+      widget: hidden
+      required: false
+      default: konferens
+    - name: visa_kommande
+      label: visa_kommande
+      widget: hidden
+      required: false
+      default: false
+    - name: fakta_efter_text
+      label: fakta_efter_text
+      widget: hidden
+      required: false
+      default: true
+    - name: visa_kontaktuppgifter
+      label: visa_kontaktuppgifter
+      widget: hidden
+      required: false
+      default: false
+    format: json
+  - name: podcast
+    label: Podcast
+    file: content/sidor/podcast.json
+    fields:
+    - *id007
+    - *id008
+    - name: rubrik
+      label: Huvudrubrik (H1)
+      widget: string
+    - name: toppbild
+      label: Toppbild
+      widget: image
+      required: false
+      choose_url: false
+      hint: Stora foton går bra – de krymps automatiskt.
+    - name: ingress
+      label: Text under rubriken
+      widget: text
+      required: false
+    - *id009
+    - name: text
+      label: Brödtext
+      widget: markdown
+      required: false
+      buttons: *id004
+      editor_components: *id005
+      modes: *id006
+      hint: 'Tips: ett första stycke i fetstil visas som större ingress.'
+    - name: knapp_text
+      label: Knapp under texten – text
+      widget: string
+      required: false
+    - name: knapp_lank
+      label: Knapp under texten – länk
+      widget: string
+      required: false
+    - *id010
+    - *id011
+    - name: visa_kommande
+      label: visa_kommande
+      widget: hidden
+      required: false
+      default: false
+    - name: fakta_efter_text
+      label: fakta_efter_text
+      widget: hidden
+      required: false
+      default: false
+    - name: visa_kontaktuppgifter
+      label: visa_kontaktuppgifter
+      widget: hidden
+      required: false
+      default: false
+    - name: podd_rss
+      label: Poddens RSS-flöde
+      widget: string
+      required: false
+    - name: podd_antal
+      label: Antal avsnitt som visas
+      widget: number
+      required: false
+      value_type: int
+      default: 12
+      min: 1
+    format: json
+  - name: kontakt
+    label: Kontakt
+    file: content/sidor/kontakt.json
+    fields:
+    - *id007
+    - *id008
+    - name: rubrik
+      label: Huvudrubrik (H1)
+      widget: string
+    - name: toppbild
+      label: Toppbild
+      widget: image
+      required: false
+      choose_url: false
+      hint: Stora foton går bra – de krymps automatiskt.
+    - name: ingress
+      label: Text under rubriken
+      widget: text
+      required: false
+    - *id009
+    - name: text
+      label: Brödtext
+      widget: markdown
+      required: false
+      buttons: *id004
+      editor_components: *id005
+      modes: *id006
+      hint: 'Tips: ett första stycke i fetstil visas som större ingress.'
+    - name: knapp_text
+      label: Knapp under texten – text
+      widget: string
+      required: false
+    - name: knapp_lank
+      label: Knapp under texten – länk
+      widget: string
+      required: false
+    - *id010
+    - *id011
+    - name: formular_rubrik
+      label: Rubrik ovanför formuläret (valfritt)
+      widget: string
+      required: false
+    - name: formular_text
+      label: Text ovanför formuläret (valfritt)
+      widget: text
+      required: false
+    - name: formular
+      label: Formulär
+      widget: hidden
+      required: false
+      default: kontakt
+    - name: visa_kommande
+      label: visa_kommande
+      widget: hidden
+      required: false
+      default: false
+    - name: fakta_efter_text
+      label: fakta_efter_text
+      widget: hidden
+      required: false
+      default: false
+    - name: visa_kontaktuppgifter
+      label: visa_kontaktuppgifter
+      widget: hidden
+      required: false
+      default: true
+    format: json
+  - name: integritetspolicy
+    label: Integritetspolicy
+    file: content/sidor/integritetspolicy.json
+    fields:
+    - *id007
+    - *id008
+    - name: rubrik
+      label: Huvudrubrik (H1)
+      widget: string
+    - name: toppbild
+      label: Toppbild
+      widget: image
+      required: false
+      choose_url: false
+      hint: Stora foton går bra – de krymps automatiskt.
+    - name: ingress
+      label: Text under rubriken
+      widget: text
+      required: false
+    - *id009
+    - name: text
+      label: Brödtext
+      widget: markdown
+      required: false
+      buttons: *id004
+      editor_components: *id005
+      modes: *id006
+      hint: 'Tips: ett första stycke i fetstil visas som större ingress.'
+    - name: knapp_text
+      label: Knapp under texten – text
+      widget: string
+      required: false
+    - name: knapp_lank
+      label: Knapp under texten – länk
+      widget: string
+      required: false
+    - *id010
+    - *id011
+    - name: visa_kommande
+      label: visa_kommande
+      widget: hidden
+      required: false
+      default: false
+    - name: fakta_efter_text
+      label: fakta_efter_text
+      widget: hidden
+      required: false
+      default: false
+    - name: visa_kontaktuppgifter
+      label: visa_kontaktuppgifter
+      widget: hidden
+      required: false
+      default: false
+    format: json
+- name: medarbetare
+  label: Medarbetare
+  editor:
+    preview: false
+  files:
+  - name: medarbetare
+    label: Medarbetare
+    file: content/medarbetare.json
+    format: json
+    fields:
+    - name: personer
+      label: Personer
+      widget: list
+      required: false
+      label_singular: person
+      collapsed: true
+      summary: '{{fields.namn}} – {{fields.roll}}'
+      fields:
+      - name: namn
+        label: Namn
+        widget: string
+      - name: roll
+        label: Roll
+        widget: string
+        required: false
+      - name: epost
+        label: E-post
+        widget: string
+        required: false
+      - name: telefon
+        label: Telefon
+        widget: string
+        required: false
+      - name: bild
+        label: Porträtt (valfritt)
+        widget: image
+        required: false
+        choose_url: false
+        hint: Stora foton går bra – de krymps automatiskt.
+- name: installningar
+  label: Inställningar
+  editor:
+    preview: false
+  files:
+  - name: installningar
+    label: Kontaktuppgifter, gåvonummer m.m.
+    file: content/installningar.json
+    format: json
+    fields:
+    - name: namn
+      label: Kyrkans namn
+      widget: string
+    - name: gudstjanst_text
+      label: Gudstjänsttid (visas i toppen av alla sidor)
+      widget: string
+      required: false
+    - name: epost
+      label: E-post
+      widget: string
+      required: false
+    - name: telefon
+      label: Telefon
+      widget: string
+      required: false
+    - name: gata
+      label: Gatuadress
+      widget: string
+      required: false
+    - name: postnr
+      label: Postnummer
+      widget: string
+      required: false
+    - name: ort
+      label: Ort
+      widget: string
+      required: false
+    - name: swish
+      label: Swish
+      widget: string
+      required: false
+    - name: bankgiro
+      label: Bankgiro
+      widget: string
+      required: false
+    - name: plusgiro
+      label: Plusgiro
+      widget: string
+      required: false
+    - name: orgnr
+      label: Organisationsnummer
+      widget: string
+      required: false
+    - name: instagram
+      label: Instagram (länk)
+      widget: string
+      required: false
+    - name: facebook
+      label: Facebook (länk)
+      widget: string
+      required: false
+    - name: youtube
+      label: YouTube (länk)
+      widget: string
+      required: false
+    - name: sidfot_text
+      label: Text i sidfoten
+      widget: text
+      required: false
+    - name: nyhetsbrev_text
+      label: Text vid nyhetsbrevet
+      widget: text
+      required: false

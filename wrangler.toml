@@ -1,0 +1,17 @@
+# Cloudflare Pages – Höglidenkyrkan
+name = "hoglidenkyrkan-sajt"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hoglidenkyrkan"
+database_id = "8a528733-585e-4ed7-9b08-02c1486a8f25"
+migrations_dir = "migrations"
+
+[vars]
+MAIL_PROVIDER = "brevo"
+MAIL_FROM = "Höglidenkyrkan <info@hoglidenkyrkan.se>"
+NOTIFY_TO = "info@hoglidenkyrkan.se"
+BREVO_LIST_ID = "3"   # id på listan "Nyhetsbrev" i Brevo
+# Hemligheter (MAIL_API_KEY, CRON_SECRET, EXPORT_KEY) sätts i Cloudflare-panelen, inte här.

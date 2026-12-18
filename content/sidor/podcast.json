@@ -1,0 +1,27 @@
+{
+  "titel": "Podcast och predikningar",
+  "rubrik": "Podcast",
+  "beskrivning": "Lyssna på predikningar och undervisning från gudstjänsterna i Höglidenkyrkan, Hudiksvall – här på sajten eller i din poddapp.",
+  "toppbild": "/img/uploads/radio.jpg",
+  "ingress": "Predikningar och undervisning från gudstjänsterna i Höglidenkyrkan – lyssna här eller där du brukar lyssna på poddar.",
+  "fakta": [],
+  "text": "## Lyssna på Höglidenkyrkan Podcast\n\nHär hittar du de senaste predikningarna från våra gudstjänster. Prenumerera i din poddapp så missar du inget avsnitt.",
+  "formular": "",
+  "sidokort": [
+    {
+      "rubrik": "Prenumerera",
+      "text": "Höglidenkyrkan Podcast finns i Apple Podcasts och de flesta andra poddappar – sök på ”Höglidenkyrkan Podcast”.",
+      "knapp_text": "Öppna i Apple Podcasts",
+      "knapp_lank": "https://podcasts.apple.com/se/podcast/h%C3%B6glidenkyrkan-podcast/id1462267261"
+    },
+    {
+      "rubrik": "Radio",
+      "text": "Lyssna också på den kristna radiokanalen [Connect:FM](https://www.connectfm.se/).",
+      "knapp_text": "",
+      "knapp_lank": ""
+    }
+  ],
+  "galleri": [],
+  "podd_rss": "https://feed.pod.space/hoglidenkyrkanpodcast",
+  "podd_antal": 12
+}
