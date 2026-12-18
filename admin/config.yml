@@ -3,7 +3,9 @@ backend:
   name: github
   repo: Mediasalt/hoglidenkyrkan-sajt
   branch: main
-  base_url: https://DIN-OAUTH-PROXY.workers.dev
+  base_url: https://hoglidenkyrkan-sajt.pages.dev
+  auth_endpoint: api/auth
+  auth_scope: public_repo
   commit_messages:
     create: Skapa {{collection}} ”{{slug}}”
     update: Uppdatera {{collection}} ”{{slug}}”

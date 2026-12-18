@@ -3,7 +3,7 @@
 import yaml, os, sys
 
 REPO = os.environ.get('REPO', 'Mediasalt/hoglidenkyrkan-sajt')
-OAUTH = os.environ.get('OAUTH_URL', 'https://DIN-OAUTH-PROXY.workers.dev')
+OAUTH = os.environ.get('OAUTH_URL', 'https://hoglidenkyrkan-sajt.pages.dev')
 
 def f(name, label, widget='string', required=False, **kw):
     d = {'name': name, 'label': label, 'widget': widget}
@@ -168,7 +168,7 @@ anmalan_coll = {'name': 'anmalan', 'label': 'Event med anmälan', 'label_singula
   ]}
 
 config = {
-  'backend': {'name': 'github', 'repo': REPO, 'branch': 'main', 'base_url': OAUTH,
+  'backend': {'name': 'github', 'repo': REPO, 'branch': 'main', 'base_url': OAUTH, 'auth_endpoint': 'api/auth', 'auth_scope': 'public_repo',
               'commit_messages': {'create': 'Skapa {{collection}} ”{{slug}}”', 'update': 'Uppdatera {{collection}} ”{{slug}}”', 'delete': 'Ta bort {{collection}} ”{{slug}}”', 'uploadMedia': 'Ladda upp ”{{path}}”', 'deleteMedia': 'Ta bort ”{{path}}”'}},
   'locale': 'sv', 'site_url': 'https://www.hoglidenkyrkan.se', 'display_url': 'https://www.hoglidenkyrkan.se',
   'logo_url': '/img/logo.png',
