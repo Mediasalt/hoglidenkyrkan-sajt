@@ -1,4 +1,5 @@
 {
+  "visa_till": "2027-04-30",
   "veckovis": [
     {
       "titel": "Gudstjänst",
@@ -50,7 +51,7 @@
         },
         {
           "datum": "2027-02-21",
-          "info": "Vi får besök av Martin Reén"
+          "info": "Möteshelg med Martin Reén · Mer info om tider med mera kommer"
         },
         {
           "datum": "2027-03-07",
@@ -275,6 +276,20 @@
       "installt": false
     },
     {
+      "titel": "Möteshelg med Martin Reén",
+      "kategori": "ovrigt",
+      "datum": "2027-02-20",
+      "tid": "",
+      "slut": "",
+      "plats": "hoglidenkyrkan",
+      "predikan": "",
+      "lovsang": "",
+      "info": "Möteshelg 20–21 februari · Mer info om tider med mera kommer",
+      "beskrivning": "Välkommen till en möteshelg i Höglidenkyrkan med Martin Reén.",
+      "lank": "",
+      "installt": false
+    },
+    {
       "titel": "Alpha: Hur och varför ska jag be?",
       "kategori": "ovrigt",
       "datum": "2027-02-23",
@@ -398,6 +413,20 @@
       "info": "",
       "beskrivning": "Träff 10 av 10 i vårens Alpha-kurs. Vi äter tillsammans, ser en kort film och samtalar i små grupper. Kvällens fråga: Vad ska jag med kyrkan till?",
       "lank": "/alpha/",
+      "installt": false
+    },
+    {
+      "titel": "Save the date: Valborgsmässofirande på Högliden",
+      "kategori": "ovrigt",
+      "datum": "2027-04-30",
+      "tid": "",
+      "slut": "",
+      "plats": "hoglidenkyrkan",
+      "predikan": "",
+      "lovsang": "",
+      "info": "Mer info kommer",
+      "beskrivning": "",
+      "lank": "",
       "installt": false
     }
   ]

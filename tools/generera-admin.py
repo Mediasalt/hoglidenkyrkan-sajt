@@ -120,7 +120,7 @@ serie = [
 ]
 handelse = [
     f('titel', 'Titel', required=True), f('kategori', 'Kategori', 'select', required=True, options=KAT),
-    f('datum', 'Datum', required=True, **DATE), f('tid', 'Starttid (tt:mm)', required=True, **TIME), f('slut', 'Sluttid (valfritt, tt:mm)'),
+    f('datum', 'Datum', required=True, **DATE), f('tid', 'Starttid (tt:mm) – lämna tomt om tiden inte är bestämd än', **TIME), f('slut', 'Sluttid (valfritt, tt:mm)'),
     f('plats', 'Plats', 'select', required=True, options=PLATS),
     f('predikan', 'Predikan (vem)'), f('lovsang', 'Lovsång (vem)'), f('info', 'Kort info'),
     f('beskrivning', 'Beskrivning', 'text'), f('lank', 'Länk för mer info (t.ex. /alpha/)'),
@@ -176,6 +176,7 @@ config = {
   'collections': [
     {'name': 'kalender', 'label': 'Kalender', 'editor': {'preview': False}, 'files': [
       {'name': 'kalender', 'label': 'Kalender – gudstjänster och händelser', 'file': 'data/kalender.json', 'format': 'json', 'fields': [
+        f('visa_till', 'Visa kalendern till och med (tomt = drygt ett halvår framåt)', **DATE),
         f('veckovis', 'Återkommande (varje/varannan vecka)', 'list', label_singular='återkommande händelse', collapsed=True, summary='{{fields.dag}} {{fields.tid}} – {{fields.titel}}', fields=serie),
         f('handelser', 'Enstaka händelser', 'list', label_singular='händelse', collapsed=True, summary='{{fields.datum}} {{fields.tid}} – {{fields.titel}}', fields=handelse)]}]},
     {'name': 'aktuellt', 'label': 'Aktuellt (nyheter)', 'label_singular': 'nyhet', 'folder': 'content/aktuellt', 'create': True,

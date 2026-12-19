@@ -29,6 +29,14 @@ collections:
     file: data/kalender.json
     format: json
     fields:
+    - name: visa_till
+      label: Visa kalendern till och med (tomt = drygt ett halvår framåt)
+      widget: datetime
+      required: false
+      format: YYYY-MM-DD
+      date_format: YYYY-MM-DD
+      time_format: false
+      picker_utc: true
     - name: veckovis
       label: Återkommande (varje/varannan vecka)
       widget: list
@@ -190,8 +198,9 @@ collections:
         time_format: false
         picker_utc: true
       - name: tid
-        label: Starttid (tt:mm)
+        label: Starttid (tt:mm) – lämna tomt om tiden inte är bestämd än
         widget: string
+        required: false
         pattern: *id002
       - name: slut
         label: Sluttid (valfritt, tt:mm)

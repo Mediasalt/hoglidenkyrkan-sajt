@@ -111,7 +111,8 @@
       var body = [
         'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hoglidenkyrkan//Kalender//SV', 'BEGIN:VEVENT',
         'UID:' + (ev.id || 'utvalt') + '@hoglidenkyrkan.se', 'DTSTAMP:' + icsDate(new Date().toISOString()),
-        'DTSTART:' + icsDate(ev.dataset.start), 'DTEND:' + icsDate(ev.dataset.end),
+        ev.dataset.datum ? 'DTSTART;VALUE=DATE:' + ev.dataset.datum.replace(/-/g, '') : 'DTSTART:' + icsDate(ev.dataset.start),
+        ev.dataset.datum ? 'DTEND;VALUE=DATE:' + new Date(Date.parse(ev.dataset.datum + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10).replace(/-/g, '') : 'DTEND:' + icsDate(ev.dataset.end),
         'SUMMARY:' + esc(ev.dataset.title), 'LOCATION:' + esc(ev.dataset.place),
         'URL:https://www.hoglidenkyrkan.se/kalender/#' + ev.id, 'END:VEVENT', 'END:VCALENDAR'
       ].join('\r\n');
