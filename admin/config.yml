@@ -783,6 +783,68 @@ collections:
         label: Knappens länk (valfritt)
         widget: string
         required: false
+    - name: halsning
+      label: Hälsning (t.ex. julhälsning) – ersätter den utvalda händelsen från en viss tidpunkt
+      widget: object
+      required: false
+      collapsed: true
+      hint: Byts in automatiskt vid "Visas från" (svensk tid) och försvinner efter "Visas till och med". Kryssa ur "Visa" för att stänga av.
+      fields:
+      - name: visa
+        label: Visa
+        widget: boolean
+        required: false
+        default: false
+      - name: visa_fran
+        label: Visas från (datum och tid)
+        widget: datetime
+        required: false
+        format: YYYY-MM-DDTHH:mm
+        date_format: YYYY-MM-DD
+        time_format: HH:mm
+        picker_utc: true
+      - name: visa_till
+        label: Visas till och med
+        widget: datetime
+        required: false
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+        picker_utc: true
+      - name: etikett
+        label: Liten etikett (t.ex. Julhälsning)
+        widget: string
+        required: false
+      - name: rubrik
+        label: Rubrik
+        widget: string
+        required: false
+      - name: text
+        label: Text
+        widget: markdown
+        required: false
+        buttons: *id004
+        editor_components: *id005
+        modes: *id006
+      - name: bild
+        label: Bild (valfritt)
+        widget: image
+        required: false
+        choose_url: false
+        hint: Stora foton går bra – de krymps automatiskt.
+      - name: bild_som_bakgrund
+        label: Använd bilden som bakgrund
+        widget: boolean
+        required: false
+        default: true
+      - name: knapp_text
+        label: Knapptext (valfritt)
+        widget: string
+        required: false
+      - name: knapp_lank
+        label: Knappens länk (valfritt)
+        widget: string
+        required: false
     - name: tagline
       label: Stor text under toppbilden
       widget: text

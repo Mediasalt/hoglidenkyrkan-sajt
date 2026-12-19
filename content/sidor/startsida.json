@@ -81,5 +81,17 @@
     "knapp_text": "",
     "knapp_lank": "",
     "bild_som_bakgrund": true
+  },
+  "halsning": {
+    "visa": true,
+    "visa_fran": "2026-12-24T00:00",
+    "visa_till": "2027-01-06",
+    "etikett": "Julhälsning",
+    "rubrik": "God jul och gott nytt år!",
+    "text": "Vi önskar dig en fridfull jul, fylld av glädjen över Jesu födelse, och ett gott och välsignat nytt år! Tack för allt vi har fått dela med varandra under 2026 – vi ser fram emot att mötas igen.\n\nVälkommen till våra gudstjänster under helgerna och till böneveckan 4–8 januari. Tiderna hittar du i kalendern.\n\n*Varma hälsningar från oss alla i Höglidenkyrkan*",
+    "bild": "/img/uploads/infor-julen.jpg",
+    "bild_som_bakgrund": true,
+    "knapp_text": "Se kalendern",
+    "knapp_lank": "/kalender/"
   }
 }

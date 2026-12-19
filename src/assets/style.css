@@ -441,6 +441,8 @@ h2.caps,.tagline h2{text-transform:uppercase;font-weight:900}
 
 /* ---------- Utvald händelse (startsidan) ---------- */
 .featured{position:relative;display:grid;overflow:hidden}
+.featured[hidden]{display:none}
+.featured.bg-img.halsning .f-body{grid-template-columns:minmax(0,560px)}
 .featured.has-img{grid-template-columns:1fr 1.1fr}
 .featured .f-img{position:relative;min-height:320px}
 .featured .f-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

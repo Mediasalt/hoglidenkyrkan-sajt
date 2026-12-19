@@ -25,6 +25,14 @@
     });
   });
 
+  /* Hälsning (t.ex. julhälsning) som byts in vid en viss tidpunkt – ersätter den utvalda händelsen */
+  d.querySelectorAll('[data-visa-fran]').forEach(function (h) {
+    var fran = Date.parse(h.dataset.visaFran);
+    function visa() { h.hidden = false; d.querySelectorAll('.featured:not(.halsning)').forEach(function (u) { u.remove(); }); }
+    if (Date.now() >= fran) visa();
+    else if (fran - Date.now() < 864e5) setTimeout(visa, fran - Date.now());
+  });
+
   /* Kalender: dölj passerade händelser, markera "pågår nu" */
   var now = Date.now();
   d.querySelectorAll('[data-end]').forEach(function (el) {

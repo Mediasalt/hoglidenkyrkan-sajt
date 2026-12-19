@@ -339,6 +339,26 @@ ${md(u.text)}
 </div></section>`;
 }
 
+// Hälsning (t.ex. julhälsning): samma utseende som utvald händelse men utan datum. Byts in automatiskt vid visa_fran
+// (svensk tid) – i webbläsaren även om sajten inte har byggts om – och försvinner efter visa_till.
+function halsning(h) {
+  if (!h || !h.visa || !h.rubrik) return '';
+  const till = h.visa_till ? String(h.visa_till).slice(0, 10) : '';
+  if (till && till < today) return '';
+  const m = String(h.visa_fran || '').match(/^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2}))?/);
+  const fran = m ? K.isoLocal(m[1], m[2] || '00:00') : '';
+  const synlig = !m || m[1] <= today;
+  const end = till ? K.isoLocal(K.fmtDate(new Date(K.parseDate(till).getTime() + 864e5)), '00:00') : '';
+  const bg = h.bild && h.bild_som_bakgrund;
+  return `<section class="featured halsning ${bg ? 'bg-img' : 'on-moss'}${h.bild && !bg ? ' has-img' : ''}" id="halsning"${fran ? ` data-visa-fran="${fran}"` : ''}${end ? ` data-end="${end}"` : ''}${synlig ? '' : ' hidden'}>
+${bg ? img(h.bild, '', { cls: 'f-bg', w: 1920, h: 1080, sizes: '100vw' }) : h.bild ? `<div class="f-img">${img(h.bild, h.rubrik, { w: 1200, h: 900, sizes: '(max-width:820px) 100vw, 45vw' })}</div>` : ''}
+<div class="wrap f-body">
+<div class="f-text"><span class="eyebrow">${esc(h.etikett || 'Hälsning')}</span><h2 class="md">${esc(h.rubrik)}</h2>
+${md(h.text)}
+${h.knapp_text && h.knapp_lank ? `<div class="btn-row">${btnLink(h.knapp_text, h.knapp_lank, bg ? 'btn solid-dark' : 'btn solid')}</div>` : ''}</div>
+</div></section>`;
+}
+
 function mallStartsida(p, meta, cal) {
   const puff = p.puff || {};
   const startNews = NYHETER.filter((n) => n.visa_pa_startsidan && aktiv(n)).slice(0, 4);
@@ -347,6 +367,7 @@ function mallStartsida(p, meta, cal) {
 <h1>${esc(p.rubrik)}</h1><p class="sub">${esc(p.underrubrik)}</p>
 <div class="btn-row">${(p.knappar || []).map((b) => `<a class="btn" href="${esc(b.lank)}">${ICON[b.ikon] || ''} ${esc(b.text)}</a>`).join('')}</div></div></section>
 ${utvalt(p.utvalt)}
+${halsning(p.halsning)}
 
 <section class="section on-cream tagline"><div class="wrap"><h2>${esc(p.tagline)}</h2><p class="lead">${esc(p.intro)}</p>
 <div class="btn-row"><a class="btn dark" href="/om-oss/">Läs mer om oss</a><a class="btn dark" href="/ny-har/">Ny här? Planera ditt besök</a></div></div></section>

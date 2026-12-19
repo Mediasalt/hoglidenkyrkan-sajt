@@ -65,6 +65,14 @@ pages = [
         f('plats', 'Plats', 'select', options=PLATS, default='hoglidenkyrkan'), f('text', 'Text', **MD),
         bild('bild', 'Bild (valfritt)'), f('bild_som_bakgrund', 'Använd bilden som bakgrund (passar ljusa bilder med luft till höger)', 'boolean', default=True),
         f('knapp_text', 'Knapptext (valfritt)'), f('knapp_lank', 'Knappens länk (valfritt)')]),
+    f('halsning', 'Hälsning (t.ex. julhälsning) – ersätter den utvalda händelsen från en viss tidpunkt', 'object', collapsed=True,
+      hint='Byts in automatiskt vid "Visas från" (svensk tid) och försvinner efter "Visas till och med". Kryssa ur "Visa" för att stänga av.', fields=[
+        f('visa', 'Visa', 'boolean', default=False),
+        f('visa_fran', 'Visas från (datum och tid)', 'datetime', format='YYYY-MM-DDTHH:mm', date_format='YYYY-MM-DD', time_format='HH:mm', picker_utc=True),
+        f('visa_till', 'Visas till och med', **DATE),
+        f('etikett', 'Liten etikett (t.ex. Julhälsning)'), f('rubrik', 'Rubrik'), f('text', 'Text', **MD),
+        bild('bild', 'Bild (valfritt)'), f('bild_som_bakgrund', 'Använd bilden som bakgrund', 'boolean', default=True),
+        f('knapp_text', 'Knapptext (valfritt)'), f('knapp_lank', 'Knappens länk (valfritt)')]),
     f('tagline', 'Stor text under toppbilden', 'text'), f('intro', 'Välkomsttext', 'text'),
     f('kalender_rubrik', 'Rubrik för kalenderdelen'),
     f('puff', 'Puff (stor bild + text, t.ex. Alpha)', 'object', collapsed=True, fields=[
