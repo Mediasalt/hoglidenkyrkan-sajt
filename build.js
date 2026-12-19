@@ -218,8 +218,8 @@ const card = (k) => `<div class="card">${k.rubrik ? `<h3>${esc(k.rubrik)}</h3>` 
 const facts = (list) => (list && list.length ? `<ul class="facts">${list.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : '');
 const datumText = (d) => { const x = K.parseDate(d); return `${x.getUTCDate()} ${K.MANADER[x.getUTCMonth()]} ${x.getUTCFullYear()}`; };
 
-function newsCards(list) {
-  return `<div class="news-grid">${list.map((n) => `<a class="news-card" href="/aktuellt/${n.slug}/">${n.bild ? img(n.bild, '', { w: 800, h: 500, sizes: '(max-width:820px) 100vw, 33vw' }) : ''}<div><time datetime="${n.datum}">${datumText(n.datum)}</time><h3>${esc(n.titel)}</h3>${n.ingress ? `<p>${esc(n.ingress)}</p>` : ''}<span class="more-link">Läs mer ${ICON.arrow}</span></div></a>`).join('')}</div>`;
+function newsCards(list, extra = '') {
+  return `<div class="news-grid${extra}">${list.map((n) => `<a class="news-card" href="/aktuellt/${n.slug}/">${n.bild ? img(n.bild, '', { w: 800, h: 500, sizes: '(max-width:820px) 100vw, 33vw' }) : ''}<div><time datetime="${n.datum}">${datumText(n.datum)}</time><h3>${esc(n.titel)}</h3>${n.ingress ? `<p>${esc(n.ingress)}</p>` : ''}<span class="more-link">Läs mer ${ICON.arrow}</span></div></a>`).join('')}</div>`;
 }
 
 /* ---------- Podd ---------- */
@@ -341,7 +341,7 @@ ${md(u.text)}
 
 function mallStartsida(p, meta, cal) {
   const puff = p.puff || {};
-  const startNews = NYHETER.filter((n) => n.visa_pa_startsidan && aktiv(n)).slice(0, 3);
+  const startNews = NYHETER.filter((n) => n.visa_pa_startsidan && aktiv(n)).slice(0, 4);
   return `<section class="hero">${img(p.toppbild, p.toppbild_alt, { cls: 'bg', eager: true, w: 2000, h: 1250 })}<div class="wrap">
 <a class="service-pill" href="/kalender/"><span class="dot"></span> ${esc(S.gudstjanst_text)}</a>
 <h1>${esc(p.rubrik)}</h1><p class="sub">${esc(p.underrubrik)}</p>
@@ -352,7 +352,7 @@ ${utvalt(p.utvalt)}
 <div class="btn-row"><a class="btn dark" href="/om-oss/">Läs mer om oss</a><a class="btn dark" href="/ny-har/">Ny här? Planera ditt besök</a></div></div></section>
 
 <section class="section on-light"><div class="wrap"><span class="eyebrow">Kalender</span><h2>${esc(p.kalender_rubrik)}</h2>${K.renderUpcoming(cal.events, 4)}<a class="btn dark" href="/kalender/">Se hela kalendern ${ICON.arrow}</a></div></section>
-${startNews.length ? `<section class="section on-cream"><div class="wrap"><span class="eyebrow">Aktuellt</span><h2>Nytt från kyrkan</h2>${newsCards(startNews)}</div></section>` : ''}
+${startNews.length ? `<section class="section on-cream"><div class="wrap"><span class="eyebrow">Aktuellt</span><h2>Nytt från kyrkan</h2>${newsCards(startNews, startNews.length === 4 ? ' fyra' : '')}</div></section>` : ''}
 <section class="split on-dark"><div class="media">${img(puff.bild, puff.bild_alt, { w: 1200, h: 900, sizes: '(max-width:820px) 100vw, 55vw' })}</div>
 <div class="body"><span class="eyebrow">${esc(puff.etikett)}</span><h2>${esc(puff.rubrik)}</h2><p>${esc(puff.text)}</p><div>${btnLink(puff.knapp_text, puff.knapp_lank, 'btn')}</div></div></section>
 

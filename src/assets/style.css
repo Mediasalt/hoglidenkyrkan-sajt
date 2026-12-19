@@ -321,6 +321,10 @@ h2.caps,.tagline h2{text-transform:uppercase;font-weight:900}
 .h-res{font-size:1.6rem;text-transform:none}
 .cal-note{margin-top:3rem;font-family:var(--sans);font-size:.95rem;color:var(--grey)}
 .news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem;margin-top:1.5rem}
+/* Startsidan med fyra nyheter: 1 kolumn i mobil, 2×2 på mellanbredd, 4 i rad på stor skärm */
+.news-grid.fyra{grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){.news-grid.fyra{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.news-grid.fyra{grid-template-columns:repeat(4,minmax(0,1fr))}.news-grid.fyra .news-card h3{font-size:1.2rem}}
 .news-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;transition:border-color .2s,transform .2s}
 .news-card:hover{border-color:var(--moss);transform:translateY(-2px)}
 .news-card img{aspect-ratio:16/10;object-fit:cover;width:100%}
