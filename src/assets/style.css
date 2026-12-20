@@ -267,7 +267,7 @@ form.f{display:grid;gap:1rem;max-width:620px}
 .cal-list:not(.show-all) .more{display:none}
 .show-more-wrap{text-align:center;margin-top:2rem}
 .cal-list.show-all .show-more-wrap,.cal-list.filtered .show-more-wrap{display:none}
-.cal-list.filtered .more:not([hidden]){display:revert}
+.cal-list.filtered .event.more:not([hidden]){display:grid}
 .cal-list.filtered .month.more:not([hidden]){display:block}
 .topbar a{white-space:nowrap}
 @media (max-width:560px){.topbar .hide-xs{display:none}}
