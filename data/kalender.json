@@ -54,6 +54,10 @@
           "info": "Möteshelg med Martin Reén · Mer info om tider med mera kommer"
         },
         {
+          "datum": "2027-02-28",
+          "predikan": "Hans-Erik Bylund"
+        },
+        {
           "datum": "2027-03-07",
           "titel": "Gudstjänst med års- och administrationsmöte",
           "info": "Nattvard · Års- och administrationsmöte i anslutning till gudstjänsten"
@@ -301,6 +305,20 @@
       "info": "",
       "beskrivning": "Träff 2 av 10 i vårens Alpha-kurs. Vi äter tillsammans, ser en kort film och samtalar i små grupper. Kvällens fråga: Hur och varför ska jag be?",
       "lank": "/alpha/",
+      "installt": false
+    },
+    {
+      "titel": "En kväll för Ukraina",
+      "kategori": "ovrigt",
+      "datum": "2027-02-24",
+      "tid": "19:00",
+      "slut": "20:00",
+      "plats": "jakobskyrkan",
+      "predikan": "",
+      "lovsang": "",
+      "info": "Ekumeniskt genom Hudiksvalls Kristna Råd",
+      "beskrivning": "En ekumenisk kväll för Ukraina på femårsdagen av krigets början. Arrangeras av Hudiksvalls Kristna Råd i Jakobs kyrka.",
+      "lank": "",
       "installt": false
     },
     {
