@@ -68,6 +68,7 @@ p{margin:0 0 1em}
 
 .menu{position:fixed;inset:0;top:0;z-index:40;background:var(--coal);color:var(--cream);padding:7.5rem 0 3rem;overflow:auto;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
 .menu-open .menu{visibility:visible;opacity:1}
+.menu-open .topbar{position:relative;z-index:51}
 .menu-open{overflow:hidden}
 .menu .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2.5rem}
 .menu h2{font-family:var(--sans);font-size:.8rem;letter-spacing:.16em;font-weight:700;opacity:.7;margin-bottom:1rem}
