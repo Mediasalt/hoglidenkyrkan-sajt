@@ -50,6 +50,7 @@ p{margin:0 0 1em}
 .topbar a:hover{opacity:1;text-decoration:underline}
 .topbar .soc{margin-left:auto;display:flex;gap:.9rem}
 .topbar svg{width:15px;height:15px;fill:currentColor}
+.topbar .soc{gap:1.1rem}.topbar .soc svg{width:20px;height:20px}
 
 .site-header{position:sticky;top:0;z-index:50;background:rgba(13,13,13,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--cream)}
 .site-header .wrap{display:flex;align-items:center;gap:1.5rem;min-height:68px}
