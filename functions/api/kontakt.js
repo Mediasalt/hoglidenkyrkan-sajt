@@ -9,7 +9,8 @@ export async function onRequestPost({ env, request }) {
   let b;
   try { b = await readBody(request); } catch { return json({ fel: 'Kunde inte läsa formuläret' }, 400); }
   if (b._gotcha) return json({ ok: true });
-  if (!(await turnstileOk(env, request, b))) return json({ fel: TURNSTILE_FEL }, 403);
+  const ts = await turnstileOk(env, request, b);
+  if (ts !== true) return json({ fel: TURNSTILE_FEL, kod: ts }, 403);
   if (!isEmail(b.email)) return json({ fel: 'Ange en giltig e-postadress.' }, 400);
   const amne = RUBRIK[b._form] || 'Kontakt';
   const rader = Object.entries(b).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [ETIKETT[k] || k, clean(v, 4000)]);

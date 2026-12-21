@@ -7,7 +7,8 @@ export async function onRequestPost({ env, request }) {
   let b;
   try { b = await readBody(request); } catch { return json({ fel: 'Kunde inte läsa formuläret' }, 400); }
   if (b._gotcha) return json({ ok: true });
-  if (!(await turnstileOk(env, request, b))) return json({ fel: TURNSTILE_FEL }, 403);
+  const ts = await turnstileOk(env, request, b);
+  if (ts !== true) return json({ fel: TURNSTILE_FEL, kod: ts }, 403);
   const epost = clean(b.email, 160).toLowerCase();
   if (!isEmail(epost)) return json({ fel: 'Ange en giltig e-postadress.' }, 400);
 

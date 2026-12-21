@@ -29,7 +29,8 @@ export async function onRequestPost({ env, request, params }) {
   let b;
   try { b = await readBody(request); } catch { return json({ fel: 'Kunde inte läsa formuläret' }, 400); }
   if (b._gotcha) return json({ status: 'bekraftad' }); // skräppost – låtsas att allt gick bra
-  if (!(await turnstileOk(env, request, b))) return json({ fel: TURNSTILE_FEL }, 403);
+  const ts = await turnstileOk(env, request, b);
+  if (ts !== true) return json({ fel: TURNSTILE_FEL, kod: ts }, 403);
 
   const st = await status(env, ev);
   if (!st.oppen) return json({ fel: st.oppnar ? 'Anmälan har inte öppnat än.' : 'Anmälan är stängd.' }, 409);
