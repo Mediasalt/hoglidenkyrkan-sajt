@@ -13,7 +13,7 @@ export async function onRequestPost({ env, request }) {
   if (ts !== true) return json({ fel: TURNSTILE_FEL, kod: ts }, 403);
   if (!isEmail(b.email)) return json({ fel: 'Ange en giltig e-postadress.' }, 400);
   const amne = RUBRIK[b._form] || 'Kontakt';
-  const rader = Object.entries(b).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [ETIKETT[k] || k, clean(v, 4000)]);
+  const rader = Object.entries(b).filter(([k]) => !k.startsWith('_') && !k.startsWith('cf-')).map(([k, v]) => [ETIKETT[k] || k, clean(v, 4000)]);
   const namn = clean(`${b['förnamn'] || ''} ${b.efternamn || ''}`, 120) || b.email;
   const r = await sendMail(env, {
     to: env.NOTIFY_TO || 'info@hoglidenkyrkan.se',
