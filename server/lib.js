@@ -128,7 +128,11 @@ export async function turnstileOk(env, request, b) {
     const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: fd });
     const j = await r.json();
     if (!j.success) console.warn('[turnstile]', JSON.stringify(j['error-codes'] || []));
-    return j.success ? true : (j['error-codes'] || ['okant-fel']);
+    if (j.success) return true;
+    const koder = j['error-codes'] || ['okant-fel'];
+    // Fel i vår egen inställning (fel eller saknad hemlig nyckel) ska aldrig stänga formulären för besökarna.
+    if (koder.some((k) => /secret/.test(k))) { console.error('[turnstile] kontrollera TURNSTILE_SECRET:', koder.join(',')); return true; }
+    return koder;
   } catch (e) { console.error('[turnstile]', e); return true; } // om kontrolltjänsten inte svarar släpps formuläret igenom
 }
 export const TURNSTILE_FEL = 'Säkerhetskontrollen gick inte igenom. Ladda om sidan och försök igen.';
