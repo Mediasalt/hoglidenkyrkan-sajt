@@ -519,7 +519,10 @@ async function build() {
   }
   cal.events.sort((a, b) => a.start.localeCompare(b.start));
   const urls = [];
-  const write = (p, html) => { const dir = path.join(DIST, p); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'index.html'), html); };
+  // Länkar till Connect:FM (sajten och appen) öppnas i ett nytt fönster, så att besökaren också blir kvar på kyrkans sajt.
+  const nyttFonster = (html) => html.replace(/<a\b([^>]*\bhref="(?:https?:\/\/(?:www\.)?connectfm\.se|https:\/\/apps\.apple\.com\/[^"]*connect-fm|https:\/\/play\.google\.com\/[^"]*com\.m9c10a43f247f\.app)[^"]*"[^>]*)>/g,
+    (m, attrs) => (/\btarget=/.test(attrs) ? m : `<a${attrs.replace(/\s+rel="[^"]*"/, '')} target="_blank" rel="noopener">`));
+  const write = (p, html) => { const dir = path.join(DIST, p); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'index.html'), nyttFonster(html)); };
 
   for (const def of PAGES) {
     const p = sida(def.fil);
