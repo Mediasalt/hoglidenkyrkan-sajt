@@ -1,12 +1,13 @@
 /* /api/nyhetsbrev  POST: anmälan till nyhetsbrevet.
    Med BREVO_LIST_ID satt läggs adressen direkt i Brevo-listan (där nyhetsbreven skickas från).
    Utan Brevo sparas adressen i D1 och en avisering går till NOTIFY_TO. */
-import { json, readBody, clean, isEmail, nowIso, sendMail, mailLayout, esc } from '../../server/lib.js';
+import { json, readBody, turnstileOk, TURNSTILE_FEL, clean, isEmail, nowIso, sendMail, mailLayout, esc } from '../../server/lib.js';
 
 export async function onRequestPost({ env, request }) {
   let b;
   try { b = await readBody(request); } catch { return json({ fel: 'Kunde inte läsa formuläret' }, 400); }
   if (b._gotcha) return json({ ok: true });
+  if (!(await turnstileOk(env, request, b))) return json({ fel: TURNSTILE_FEL }, 403);
   const epost = clean(b.email, 160).toLowerCase();
   if (!isEmail(epost)) return json({ fel: 'Ange en giltig e-postadress.' }, 400);
 

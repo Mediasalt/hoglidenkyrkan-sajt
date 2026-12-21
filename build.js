@@ -18,6 +18,9 @@ const BUILD_ID = Date.now().toString(36);
 // Formulären skickas till sajtens egen formulärtjänst (functions/api/), som mejlar info@hoglidenkyrkan.se
 const FORM_URL = '/api/kontakt';
 const NEWS_URL = '/api/nyhetsbrev';
+// Cloudflare Turnstile (osynligt skydd mot robotar i formulären). Den publika nyckeln; den hemliga ligger i Cloudflare (TURNSTILE_SECRET).
+const TURNSTILE_SITEKEY = '0x4AAAAAAG7QYvEGT3kf2heo';
+const ts = () => (TURNSTILE_SITEKEY ? `<div class="cf-turnstile" data-sitekey="${TURNSTILE_SITEKEY}" data-appearance="interaction-only" data-size="flexible" data-language="sv"></div>` : '');
 
 /* ---------- Innehåll ---------- */
 
@@ -139,7 +142,7 @@ ${og ? `<meta property="og:image" content="${abs(og.src)}">\n` : ''}<meta name="
 <link rel="preload" href="/assets/fonts/bitter.woff" as="font" type="font/woff" crossorigin>
 ${meta.preload ? `<link rel="preload" as="image" href="${meta.preload.src}"${meta.preload.srcset ? ` imagesrcset="${meta.preload.srcset}" imagesizes="100vw"` : ''} fetchpriority="high">\n` : ''}<link rel="stylesheet" href="/assets/style.css?v=${BUILD_ID}">
 ${meta.path === '/kalender/' ? '<link rel="alternate" type="text/calendar" title="Höglidenkyrkans kalender" href="/kalender.ics">\n' : ''}<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>
-<script defer src="/assets/main.js?v=${BUILD_ID}"></script>
+<script defer src="/assets/main.js?v=${BUILD_ID}"></script>${TURNSTILE_SITEKEY ? '\n<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' : ''}
 </head>
 <body>
 <a class="skip" href="#innehall">Hoppa till innehållet</a>
@@ -172,7 +175,7 @@ ${caps(body)}
     <div>
       <h2>Håll dig uppdaterad!</h2>
       <p>${esc(S.nyhetsbrev_text)}</p>
-      <form class="news" action="${NEWS_URL}" method="POST"><label class="sr-only" for="nb-mail">E-post</label><input id="nb-mail" type="email" name="email" required placeholder="Din e-postadress" autocomplete="email"><button type="submit">Prenumerera</button></form>
+      <form class="news" action="${NEWS_URL}" method="POST"><label class="sr-only" for="nb-mail">E-post</label><input id="nb-mail" type="email" name="email" required placeholder="Din e-postadress" autocomplete="email">${ts()}<button type="submit">Prenumerera</button></form>
     </div>
     <div>
       <h2>Snabblänkar</h2>
@@ -209,6 +212,7 @@ function form(kind) {
 ${select}
 <label>Meddelande<textarea name="meddelande"${kind === 'samtal' ? ' placeholder="Berätta gärna kort vad du vill prata om, och när det passar dig."' : ''}></textarea></label>
 <p class="hint">Dina uppgifter läses bara av ett fåtal personer i kyrkan och delas aldrig vidare. <a href="/integritetspolicy/">Så hanterar vi personuppgifter</a>.</p>
+${ts()}
 <div><button class="btn solid-dark" type="submit">Skicka</button></div>
 </form><p class="form-ok" role="status">Tack! Vi har tagit emot ditt meddelande och hör av oss inom kort.</p></div>`;
 }
@@ -427,6 +431,7 @@ function anmalanForm(e) {
 <label>Specialkost / allergier<textarea name="specialkost" rows="3" placeholder="Lämna tomt om du inte har någon"></textarea></label>
 ${fragor}
 <label class="check"><input type="checkbox" name="samtycke" value="ja" required> <span>${esc(e.samtycke_text)}</span></label>
+${ts()}
 <p class="form-error" role="alert" hidden></p>
 <div><button class="btn solid-dark" type="submit">Skicka anmälan</button></div>
 </form>

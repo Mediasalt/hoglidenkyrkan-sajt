@@ -1,5 +1,5 @@
 /* /api/anmalan/<event>  GET: platsläge  ·  POST: ny anmälan */
-import { json, loadEvent, counts, readBody, clean, isEmail, randomToken, nowIso, todaySthlm, nowSthlm, normTid, mailParticipant, sendMail, mailLayout, esc, datumText } from '../../../server/lib.js';
+import { json, turnstileOk, TURNSTILE_FEL, loadEvent, counts, readBody, clean, isEmail, randomToken, nowIso, todaySthlm, nowSthlm, normTid, mailParticipant, sendMail, mailLayout, esc, datumText } from '../../../server/lib.js';
 
 // Anmälan öppnar automatiskt vid anmalan_oppnar (lokal svensk tid, t.ex. "2027-01-15T18:00").
 const oppnarSenare = (ev, nu = nowSthlm()) => { const o = normTid(ev.anmalan_oppnar); return o && nu < o ? o : ''; };
@@ -29,6 +29,7 @@ export async function onRequestPost({ env, request, params }) {
   let b;
   try { b = await readBody(request); } catch { return json({ fel: 'Kunde inte läsa formuläret' }, 400); }
   if (b._gotcha) return json({ status: 'bekraftad' }); // skräppost – låtsas att allt gick bra
+  if (!(await turnstileOk(env, request, b))) return json({ fel: TURNSTILE_FEL }, 403);
 
   const st = await status(env, ev);
   if (!st.oppen) return json({ fel: st.oppnar ? 'Anmälan har inte öppnat än.' : 'Anmälan är stängd.' }, 409);

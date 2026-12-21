@@ -113,6 +113,25 @@ export const isEmail = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s || '
 export const clean = (s, max = 500) => String(s ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
 export const randomToken = () => [...crypto.getRandomValues(new Uint8Array(18))].map((b) => b.toString(16).padStart(2, '0')).join('');
 
+// Cloudflare Turnstile (skydd mot robotar). Kontrolleras bara när hemligheten TURNSTILE_SECRET är satt.
+export async function turnstileOk(env, request, b) {
+  if (!env.TURNSTILE_SECRET) return true;
+  const token = b['cf-turnstile-response'];
+  if (!token) return false;
+  const fd = new FormData();
+  fd.append('secret', env.TURNSTILE_SECRET);
+  fd.append('response', token);
+  const ip = request.headers.get('cf-connecting-ip');
+  if (ip) fd.append('remoteip', ip);
+  try {
+    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: fd });
+    const j = await r.json();
+    if (!j.success) console.warn('[turnstile]', JSON.stringify(j['error-codes'] || []));
+    return !!j.success;
+  } catch (e) { console.error('[turnstile]', e); return true; } // om kontrolltjänsten inte svarar släpps formuläret igenom
+}
+export const TURNSTILE_FEL = 'Säkerhetskontrollen gick inte igenom. Ladda om sidan och försök igen.';
+
 export async function readBody(request) {
   const type = request.headers.get('content-type') || '';
   if (type.includes('application/json')) return request.json();

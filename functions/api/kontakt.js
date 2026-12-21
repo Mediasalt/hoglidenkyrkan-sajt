@@ -1,5 +1,5 @@
 /* /api/kontakt  POST: webbplatsens formulär (kontakt, samtal, nästa steg, konferens, Alpha) → mejl till NOTIFY_TO */
-import { json, readBody, clean, isEmail, sendMail, mailLayout, esc } from '../../server/lib.js';
+import { json, readBody, turnstileOk, TURNSTILE_FEL, clean, isEmail, sendMail, mailLayout, esc } from '../../server/lib.js';
 
 // Rubriken som syns först i ämnesraden i info-mejlen. Nyckeln skickas från formuläret (fältet _form).
 const RUBRIK = { kontakt: 'Kontakt', samtal: 'Samtal & stöd', nasta: 'Nästa steg', konferens: 'Uthyrning', alpha: 'Alpha-anmälan' };
@@ -9,6 +9,7 @@ export async function onRequestPost({ env, request }) {
   let b;
   try { b = await readBody(request); } catch { return json({ fel: 'Kunde inte läsa formuläret' }, 400); }
   if (b._gotcha) return json({ ok: true });
+  if (!(await turnstileOk(env, request, b))) return json({ fel: TURNSTILE_FEL }, 403);
   if (!isEmail(b.email)) return json({ fel: 'Ange en giltig e-postadress.' }, 400);
   const amne = RUBRIK[b._form] || 'Kontakt';
   const rader = Object.entries(b).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [ETIKETT[k] || k, clean(v, 4000)]);

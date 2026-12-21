@@ -132,6 +132,7 @@
 
   /* Formulär – skickas till sajtens formulärtjänst utan sidbyte */
   var PREVIEW = !!window.HK_PREVIEW; // förhandsvisning: inget skickas
+  function resetTs(f) { var w = f.querySelector('.cf-turnstile'); if (w && window.turnstile) try { window.turnstile.reset(w); } catch (e) {} }
   function post(f) {
     if (PREVIEW) return Promise.resolve({ ok: true, json: function () { return Promise.resolve({ status: 'bekraftad', ok: true }); } });
     return fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
@@ -142,7 +143,7 @@
       e.preventDefault();
       var s = f.querySelector('[type=submit]'); if (s) { s.disabled = true; s.dataset.t = s.textContent; s.textContent = 'Skickar…'; }
       post(f).then(function (r) { if (!r.ok) throw 0; (f.closest('.form-wrap') || f).classList.add('sent'); if (f.classList.contains('news')) f.innerHTML = '<p>Tack! Du är nu anmäld till nyhetsbrevet.</p>'; })
-        .catch(function () { alert('Något gick fel. Mejla oss gärna på info@hoglidenkyrkan.se'); })
+        .catch(function () { resetTs(f); alert('Något gick fel. Ladda om sidan och försök igen, eller mejla oss på info@hoglidenkyrkan.se'); })
         .finally(function () { if (s) { s.disabled = false; s.textContent = s.dataset.t; } });
     });
   });
@@ -188,7 +189,7 @@
         .then(function (x) {
           if (!x.r.ok) {
             (x.j.falt || []).forEach(function (n) { var el = f.elements[n]; if (el) el.setAttribute('aria-invalid', 'true'); });
-            err.textContent = x.j.fel || 'Något gick fel. Försök igen.'; err.hidden = false; return;
+            resetTs(f); err.textContent = x.j.fel || 'Något gick fel. Försök igen.'; err.hidden = false; return;
           }
           var namn = (f.elements.namn.value || '').split(' ')[0];
           ok.innerHTML = x.j.status === 'vantelista'
