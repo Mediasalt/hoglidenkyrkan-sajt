@@ -14,6 +14,6 @@
 /online                /podcast/             301
 /events-1/*            /kalender/            301
 /event-details/*       /kalender/            301
-/blogg                 /                     302
-/post/*                /                     302
-# Blogg: 302 (tillfällig) tills inläggen är flyttade – se README.
+/blogg                 /aktuellt/            301
+/post/*                /aktuellt/            301
+# Den gamla Wix-bloggen flyttas inte; gamla blogglänkar leder till Aktuellt.
