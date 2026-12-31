@@ -135,6 +135,16 @@ handelse = [
     f('installt', 'Inställd', 'boolean', default=False),
 ]
 
+# Söndagar (data/gudstjanster.json): detaljer för söndagsgudstjänsten datum för datum
+sondag = [
+    f('datum', 'Söndag (datum)', required=True, **DATE), f('predikan', 'Predikan (vem)'), f('lovsang', 'Lovsång (vem)'),
+    f('info', 'Info (t.ex. Nattvard · Ingen KIDS denna söndag)'),
+    f('titel', 'Annan titel än ”Gudstjänst” (valfritt)'), f('tid', 'Annan starttid än 11:00 (valfritt, tt:mm)'),
+    f('beskrivning', 'Annan beskrivning denna söndag (valfritt)', 'text'),
+    f('installt', 'Inställd (visas överstruken)', 'boolean', default=False), f('dolj', 'Ingen gudstjänst – dölj söndagen helt', 'boolean', default=False)]
+SONDAG_SUMMARY = "{{fields.datum}}  ·  {{fields.titel | default('Gudstjänst')}}{{fields.tid | ternary(' kl ', '')}}{{fields.tid}}  ·  Predikan: {{fields.predikan | default('–')}}  ·  Lovsång: {{fields.lovsang | default('–')}}{{fields.dolj | ternary('  ·  DOLD', '')}}{{fields.installt | ternary('  ·  INSTÄLLD', '')}}"
+HANDELSE_SUMMARY = "{{fields.datum}}  ·  {{fields.tid | default('tid ej klar')}}  ·  {{fields.titel}}{{fields.installt | ternary('  ·  INSTÄLLD', '')}}"
+
 MAILHJALP = 'Du kan använda {fornamn}, {namn}, {event}, {datum}, {pris} och {avboka} (avbokningslänk). **fetstil** och punktlistor med - fungerar.'
 anmalan_coll = {'name': 'anmalan', 'label': 'Event med anmälan', 'label_singular': 'event med anmälan', 'folder': 'content/anmalan', 'create': True,
   'extension': 'json', 'format': 'json', 'identifier_field': 'adress', 'slug': '{{slug}}', 'summary': '{{rubrik}} ({{datum_fran}})', 'editor': {'preview': False},
@@ -182,11 +192,18 @@ config = {
   'logo_url': '/img/logo.png',
   'media_folder': 'src/static/img/uploads', 'public_folder': '/img/uploads',
   'collections': [
-    {'name': 'kalender', 'label': 'Kalender', 'editor': {'preview': False}, 'files': [
-      {'name': 'kalender', 'label': 'Kalender – gudstjänster och händelser', 'file': 'data/kalender.json', 'format': 'json', 'fields': [
+    {'name': 'kalender', 'label': 'Kalender', 'editor': {'preview': False},
+     'description': 'Välj vad du vill ändra. Söndagsgudstjänsterna (predikan, lovsång, nattvard …) ligger överst.', 'files': [
+      {'name': 'sondagar', 'label': '⛪ Söndagsgudstjänster – predikan, lovsång och info', 'file': 'data/gudstjanster.json', 'format': 'json', 'fields': [
+        f('sondagar', 'Söndagar', 'list', label_singular='söndag', collapsed=True, summary=SONDAG_SUMMARY,
+          hint='En rad per söndag, i datumordning. Klicka på en söndag för att ändra den. Lägg till kommande söndagar längst ner. Söndagar som inte finns här visas ändå i kalendern som vanlig gudstjänst kl 11.00.',
+          fields=sondag)]},
+      {'name': 'handelser', 'label': '📅 Enstaka händelser – konserter, möten, kvällar m.m.', 'file': 'data/handelser.json', 'format': 'json', 'fields': [
+        f('handelser', 'Händelser', 'list', label_singular='händelse', collapsed=True, summary=HANDELSE_SUMMARY,
+          hint='En rad per händelse, i datumordning. Passerade händelser visas inte på sajten och kan tas bort.', fields=handelse)]},
+      {'name': 'kalender', 'label': '🔁 Återkommande händelser och visningsperiod', 'file': 'data/kalender.json', 'format': 'json', 'fields': [
         f('visa_till', 'Visa kalendern till och med (tomt = drygt ett halvår framåt)', **DATE),
-        f('veckovis', 'Återkommande (varje/varannan vecka)', 'list', label_singular='återkommande händelse', collapsed=True, summary='{{fields.dag}} {{fields.tid}} – {{fields.titel}}', fields=serie),
-        f('handelser', 'Enstaka händelser', 'list', label_singular='händelse', collapsed=True, summary='{{fields.datum}} {{fields.tid}} – {{fields.titel}}', fields=handelse)]}]},
+        f('veckovis', 'Återkommande (varje/varannan vecka)', 'list', label_singular='återkommande händelse', collapsed=True, summary='{{fields.dag}} {{fields.tid}} – {{fields.titel}}', fields=serie)]}]},
     {'name': 'aktuellt', 'label': 'Aktuellt (nyheter)', 'label_singular': 'nyhet', 'folder': 'content/aktuellt', 'create': True,
      'extension': 'json', 'format': 'json', 'slug': '{{year}}-{{month}}-{{day}}-{{slug}}', 'identifier_field': 'titel',
      'summary': '{{datum}} – {{titel}}', 'sortable_fields': ['datum', 'titel'], 'editor': {'preview': False}, 'fields': [

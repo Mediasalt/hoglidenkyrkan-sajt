@@ -8,7 +8,7 @@ cfg['logo_url'] = '../img/logo.png'
 CSS = open(f'{R}/admin/admin.css', encoding='utf-8').read().replace('/assets/fonts/', '../assets/fonts/')
 def tree():
     t = {}
-    files = ['data/kalender.json'] + glob.glob('content/**/*.json', recursive=True, root_dir=R)
+    files = glob.glob('data/*.json', root_dir=R) + glob.glob('content/**/*.json', recursive=True, root_dir=R)
     for p in files:
         content = open(os.path.join(R, p), encoding='utf-8').read()
         node = t

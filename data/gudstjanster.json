@@ -1,0 +1,48 @@
+{
+  "sondagar": [
+    {
+      "datum": "2027-01-03",
+      "predikan": "Kjersti Skoglund",
+      "lovsang": "Marcus Ceder med team",
+      "info": "Nattvard · Ingen KIDS denna söndag"
+    },
+    {
+      "datum": "2027-01-10",
+      "predikan": "Marcus Ceder",
+      "lovsang": "Andreas & Jennie Fahlcrantz",
+      "info": "Ingen KIDS denna söndag"
+    },
+    {
+      "datum": "2027-01-17",
+      "predikan": "Hans-Erik Bylund",
+      "lovsang": "Ylva Timan Olofsson",
+      "info": "Ingen KIDS denna söndag"
+    },
+    {
+      "datum": "2027-01-24",
+      "dolj": true
+    },
+    {
+      "datum": "2027-01-31",
+      "predikan": "Lars Karlsson",
+      "info": "Ingen KIDS denna söndag"
+    },
+    {
+      "datum": "2027-02-21",
+      "info": "Möteshelg med Martin Reén · Mer info om tider med mera kommer"
+    },
+    {
+      "datum": "2027-02-28",
+      "predikan": "Hans-Erik Bylund"
+    },
+    {
+      "datum": "2027-03-07",
+      "info": "Nattvard · Års- och administrationsmöte i anslutning till gudstjänsten",
+      "titel": "Gudstjänst med års- och administrationsmöte"
+    },
+    {
+      "datum": "2027-03-28",
+      "titel": "Påskgudstjänst"
+    }
+  ]
+}

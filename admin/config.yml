@@ -23,9 +23,151 @@ collections:
   label: Kalender
   editor:
     preview: false
+  description: Välj vad du vill ändra. Söndagsgudstjänsterna (predikan, lovsång, nattvard …) ligger överst.
   files:
+  - name: sondagar
+    label: ⛪ Söndagsgudstjänster – predikan, lovsång och info
+    file: data/gudstjanster.json
+    format: json
+    fields:
+    - name: sondagar
+      label: Söndagar
+      widget: list
+      required: false
+      label_singular: söndag
+      collapsed: true
+      summary: '{{fields.datum}}  ·  {{fields.titel | default(''Gudstjänst'')}}{{fields.tid | ternary('' kl '', '''')}}{{fields.tid}}  ·  Predikan: {{fields.predikan | default(''–'')}}  ·  Lovsång: {{fields.lovsang
+        | default(''–'')}}{{fields.dolj | ternary(''  ·  DOLD'', '''')}}{{fields.installt | ternary(''  ·  INSTÄLLD'', '''')}}'
+      hint: En rad per söndag, i datumordning. Klicka på en söndag för att ändra den. Lägg till kommande söndagar längst ner. Söndagar som inte finns här visas ändå i kalendern som vanlig gudstjänst kl
+        11.00.
+      fields:
+      - name: datum
+        label: Söndag (datum)
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+        picker_utc: true
+      - name: predikan
+        label: Predikan (vem)
+        widget: string
+        required: false
+      - name: lovsang
+        label: Lovsång (vem)
+        widget: string
+        required: false
+      - name: info
+        label: Info (t.ex. Nattvard · Ingen KIDS denna söndag)
+        widget: string
+        required: false
+      - name: titel
+        label: Annan titel än ”Gudstjänst” (valfritt)
+        widget: string
+        required: false
+      - name: tid
+        label: Annan starttid än 11:00 (valfritt, tt:mm)
+        widget: string
+        required: false
+      - name: beskrivning
+        label: Annan beskrivning denna söndag (valfritt)
+        widget: text
+        required: false
+      - name: installt
+        label: Inställd (visas överstruken)
+        widget: boolean
+        required: false
+        default: false
+      - name: dolj
+        label: Ingen gudstjänst – dölj söndagen helt
+        widget: boolean
+        required: false
+        default: false
+  - name: handelser
+    label: 📅 Enstaka händelser – konserter, möten, kvällar m.m.
+    file: data/handelser.json
+    format: json
+    fields:
+    - name: handelser
+      label: Händelser
+      widget: list
+      required: false
+      label_singular: händelse
+      collapsed: true
+      summary: '{{fields.datum}}  ·  {{fields.tid | default(''tid ej klar'')}}  ·  {{fields.titel}}{{fields.installt | ternary(''  ·  INSTÄLLD'', '''')}}'
+      hint: En rad per händelse, i datumordning. Passerade händelser visas inte på sajten och kan tas bort.
+      fields:
+      - name: titel
+        label: Titel
+        widget: string
+      - name: kategori
+        label: Kategori
+        widget: select
+        options: &id001
+        - label: Gudstjänst
+          value: gudstjanst
+        - label: Barn
+          value: barn
+        - label: Unga
+          value: unga
+        - label: Bön
+          value: bon
+        - label: Övrigt
+          value: ovrigt
+      - name: datum
+        label: Datum
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+        picker_utc: true
+      - name: tid
+        label: Starttid (tt:mm) – lämna tomt om tiden inte är bestämd än
+        widget: string
+        required: false
+        pattern: &id002
+        - ^([01]\d|2[0-3]):[0-5]\d$
+        - Skriv tiden som tt:mm, t.ex. 11:00
+      - name: slut
+        label: Sluttid (valfritt, tt:mm)
+        widget: string
+        required: false
+      - name: plats
+        label: Plats
+        widget: select
+        options: &id003
+        - label: Höglidenkyrkan
+          value: hoglidenkyrkan
+        - label: Baptistkyrkan
+          value: baptistkyrkan
+        - label: Jakobs kyrka
+          value: jakobskyrkan
+      - name: predikan
+        label: Predikan (vem)
+        widget: string
+        required: false
+      - name: lovsang
+        label: Lovsång (vem)
+        widget: string
+        required: false
+      - name: info
+        label: Kort info
+        widget: string
+        required: false
+      - name: beskrivning
+        label: Beskrivning
+        widget: text
+        required: false
+      - name: lank
+        label: Länk för mer info (t.ex. /alpha/)
+        widget: string
+        required: false
+      - name: installt
+        label: Inställd
+        widget: boolean
+        required: false
+        default: false
   - name: kalender
-    label: Kalender – gudstjänster och händelser
+    label: 🔁 Återkommande händelser och visningsperiod
     file: data/kalender.json
     format: json
     fields:
@@ -51,17 +193,7 @@ collections:
       - name: kategori
         label: Kategori
         widget: select
-        options: &id001
-        - label: Gudstjänst
-          value: gudstjanst
-        - label: Barn
-          value: barn
-        - label: Unga
-          value: unga
-        - label: Bön
-          value: bon
-        - label: Övrigt
-          value: ovrigt
+        options: *id001
       - name: dag
         label: Veckodag
         widget: select
@@ -76,9 +208,7 @@ collections:
       - name: tid
         label: Starttid (tt:mm)
         widget: string
-        pattern: &id002
-        - ^([01]\d|2[0-3]):[0-5]\d$
-        - Skriv tiden som tt:mm, t.ex. 11:00
+        pattern: *id002
       - name: slut
         label: Sluttid (valfritt, tt:mm)
         widget: string
@@ -86,13 +216,7 @@ collections:
       - name: plats
         label: Plats
         widget: select
-        options: &id003
-        - label: Höglidenkyrkan
-          value: hoglidenkyrkan
-        - label: Baptistkyrkan
-          value: baptistkyrkan
-        - label: Jakobs kyrka
-          value: jakobskyrkan
+        options: *id003
       - name: beskrivning
         label: Beskrivning (gäller alla tillfällen)
         widget: text
@@ -175,66 +299,6 @@ collections:
           widget: boolean
           required: false
           default: false
-    - name: handelser
-      label: Enstaka händelser
-      widget: list
-      required: false
-      label_singular: händelse
-      collapsed: true
-      summary: '{{fields.datum}} {{fields.tid}} – {{fields.titel}}'
-      fields:
-      - name: titel
-        label: Titel
-        widget: string
-      - name: kategori
-        label: Kategori
-        widget: select
-        options: *id001
-      - name: datum
-        label: Datum
-        widget: datetime
-        format: YYYY-MM-DD
-        date_format: YYYY-MM-DD
-        time_format: false
-        picker_utc: true
-      - name: tid
-        label: Starttid (tt:mm) – lämna tomt om tiden inte är bestämd än
-        widget: string
-        required: false
-        pattern: *id002
-      - name: slut
-        label: Sluttid (valfritt, tt:mm)
-        widget: string
-        required: false
-      - name: plats
-        label: Plats
-        widget: select
-        options: *id003
-      - name: predikan
-        label: Predikan (vem)
-        widget: string
-        required: false
-      - name: lovsang
-        label: Lovsång (vem)
-        widget: string
-        required: false
-      - name: info
-        label: Kort info
-        widget: string
-        required: false
-      - name: beskrivning
-        label: Beskrivning
-        widget: text
-        required: false
-      - name: lank
-        label: Länk för mer info (t.ex. /alpha/)
-        widget: string
-        required: false
-      - name: installt
-        label: Inställd
-        widget: boolean
-        required: false
-        default: false
 - name: aktuellt
   label: Aktuellt (nyheter)
   label_singular: nyhet
