@@ -84,12 +84,12 @@
   },
   "halsning": {
     "visa": true,
-    "visa_fran": "2026-12-24T00:00",
-    "visa_till": "2027-01-06",
-    "etikett": "Julhälsning",
-    "rubrik": "God jul och gott nytt år!",
-    "text": "Vi önskar dig en fridfull jul, fylld av glädjen över Jesu födelse, och ett gott och välsignat nytt år! Tack för allt vi har fått dela med varandra under 2026 – vi ser fram emot att mötas igen.\n\nVälkommen till våra gudstjänster under helgerna och till böneveckan 4–8 januari. Tiderna hittar du i kalendern.\n\n*Varma hälsningar från oss alla i Höglidenkyrkan*",
-    "bild": "/img/uploads/infor-julen.jpg",
+    "visa_fran": "2027-01-02T00:00",
+    "visa_till": "2027-01-08",
+    "etikett": "Bönevecka",
+    "rubrik": "Bönevecka 4–8 januari",
+    "text": "Vi börjar det nya året på knä. Måndag till fredag samlas vi varje kväll kl 18.00 i Höglidenkyrkan för att be tillsammans för vår församling, vår stad och vårt land.\n\n**Tema: Församlingens upprättelse – räddning för vårt land**\n\nDu behöver inte vara van att be högt. Kom som du är, en kväll eller alla fem. Alla är välkomna!",
+    "bild": "/img/uploads/arstid-vinter.jpg",
     "bild_som_bakgrund": true,
     "knapp_text": "Se kalendern",
     "knapp_lank": "/kalender/"
