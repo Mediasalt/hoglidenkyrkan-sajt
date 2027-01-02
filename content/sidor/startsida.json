@@ -1,10 +1,22 @@
 {
-  "titel": "Höglidenkyrkan – din kyrka i Hudiksvall",
-  "beskrivning": "Höglidenkyrkan är en pingstkyrka på Högliden i Hudiksvall. Gudstjänst söndagar kl 11.00 med KIDS, Alpha, FROG, BOOST, samtalsstöd och förskolan Klippan.",
-  "toppbild": "/img/uploads/hero.jpg",
+  "kalender_rubrik": "Det här händer",
   "toppbild_alt": "Lovsång under gudstjänst i Höglidenkyrkan",
-  "rubrik": "Hopp finns här",
+  "puff": {
+    "etikett": "Alpha",
+    "rubrik": "Utforska livets stora frågor",
+    "text": "Alpha är en kurs för dig som vill utforska grunderna i den kristna tron tillsammans med andra – en öppen, informell och ärlig plats för samtal om livets stora frågor. Vårens kurs startar tisdag 16 februari kl 18.00, med uppstart för Alpha och Beta redan lördag 16 januari kl 18.00. Välkommen!",
+    "bild": "/img/uploads/alpha.jpg",
+    "bild_alt": "Kursmaterial från Alpha",
+    "knapp_text": "Anmäl dig",
+    "knapp_lank": "/alpha/#anmal-dig-till-alpha"
+  },
+  "titel": "Höglidenkyrkan – din kyrka i Hudiksvall",
+  "gava_text": "Din gåva gör det möjligt för kyrkan att finnas till för människor i Hudiksvall och i världen.",
+  "dop_text": "Går du i tankarna på att döpa dig? Kontakta oss gärna så hjälper vi dig.",
+  "nasta_steg_ingress": "Var du än befinner dig vill vi gärna gå en bit av vägen med dig.",
+  "intro": "Välkommen att besöka oss på en av Hudiksvalls finaste platser – Högliden. Vi bjuder gärna på en kaffe och fin utsikt!",
   "underrubrik": "Välkommen hem",
+  "tagline": "En kyrka där alla är älskade, där liv kan förvandlas och där hoppet är levande.",
   "knappar": [
     {
       "text": "Alpha",
@@ -22,20 +34,20 @@
       "ikon": "play"
     }
   ],
-  "tagline": "En kyrka där alla är älskade, där liv kan förvandlas och där hoppet är levande.",
-  "intro": "Välkommen att besöka oss på en av Hudiksvalls finaste platser – Högliden. Vi bjuder gärna på en kaffe och fin utsikt!",
-  "kalender_rubrik": "Det här händer",
-  "puff": {
-    "etikett": "Alpha",
-    "rubrik": "Utforska livets stora frågor",
-    "text": "Alpha är en kurs för dig som vill utforska grunderna i den kristna tron tillsammans med andra – en öppen, informell och ärlig plats för samtal om livets stora frågor. Vårens kurs startar tisdag 16 februari kl 18.00, med uppstart för Alpha och Beta redan lördag 16 januari kl 18.00. Välkommen!",
-    "bild": "/img/uploads/alpha.jpg",
-    "bild_alt": "Kursmaterial från Alpha",
-    "knapp_text": "Anmäl dig",
-    "knapp_lank": "/alpha/#anmal-dig-till-alpha"
+  "utvalt": {
+    "visa": true,
+    "bild_som_bakgrund": true,
+    "plats": "hoglidenkyrkan",
+    "text": "Välkommen till Höglidenkyrkan för en stilla kväll inför julen. Sång och musik under ledning av Anna Häreskog samt bibelläsning av julens texter. Glögg och pepparkakor serveras efteråt.",
+    "knapp_text": "",
+    "datum": "2026-12-23",
+    "tid": "20:00",
+    "knapp_lank": "",
+    "etikett": "Välkommen",
+    "rubrik": "Inför julen",
+    "slut": "",
+    "bild": "/img/uploads/infor-julen.jpg"
   },
-  "nasta_steg_rubrik": "Nästa steg",
-  "nasta_steg_ingress": "Var du än befinner dig vill vi gärna gå en bit av vägen med dig.",
   "rutor": [
     {
       "text": "FROG",
@@ -66,32 +78,20 @@
       "alt": "Mikrofon i radiostudio"
     }
   ],
-  "gava_text": "Din gåva gör det möjligt för kyrkan att finnas till för människor i Hudiksvall och i världen.",
-  "dop_text": "Går du i tankarna på att döpa dig? Kontakta oss gärna så hjälper vi dig.",
-  "utvalt": {
-    "visa": true,
-    "etikett": "Välkommen",
-    "rubrik": "Inför julen",
-    "datum": "2026-12-23",
-    "tid": "20:00",
-    "slut": "",
-    "plats": "hoglidenkyrkan",
-    "text": "Välkommen till Höglidenkyrkan för en stilla kväll inför julen. Sång och musik under ledning av Anna Häreskog samt bibelläsning av julens texter. Glögg och pepparkakor serveras efteråt.",
-    "bild": "/img/uploads/infor-julen.jpg",
-    "knapp_text": "",
-    "knapp_lank": "",
-    "bild_som_bakgrund": true
-  },
   "halsning": {
     "visa": true,
-    "visa_fran": "2027-01-02T00:00",
+    "bild_som_bakgrund": true,
+    "text": "Vi börjar det nya året i bön. Måndag till fredag samlas vi varje kväll kl 18.00 i Höglidenkyrkan för att be tillsammans.\n\n**Tema: Församlingens upprättelse – räddning för vårt land**\n\nKom som du är, en kväll eller alla fem. Alla är välkomna!",
+    "knapp_text": "Se kalendern",
+    "knapp_lank": "/kalender/",
     "visa_till": "2027-01-08",
     "etikett": "Bönevecka",
     "rubrik": "Bönevecka 4–8 januari",
-    "text": "Vi börjar det nya året på knä. Måndag till fredag samlas vi varje kväll kl 18.00 i Höglidenkyrkan för att be tillsammans för vår församling, vår stad och vårt land.\n\n**Tema: Församlingens upprättelse – räddning för vårt land**\n\nDu behöver inte vara van att be högt. Kom som du är, en kväll eller alla fem. Alla är välkomna!",
-    "bild": "/img/uploads/arstid-vinter.jpg",
-    "bild_som_bakgrund": true,
-    "knapp_text": "Se kalendern",
-    "knapp_lank": "/kalender/"
-  }
+    "visa_fran": "2027-01-02T00:00",
+    "bild": "/img/uploads/arstid-vinter.jpg"
+  },
+  "rubrik": "Hopp finns här",
+  "beskrivning": "Höglidenkyrkan är en pingstkyrka på Högliden i Hudiksvall. Gudstjänst söndagar kl 11.00 med KIDS, Alpha, FROG, BOOST, samtalsstöd och förskolan Klippan.",
+  "toppbild": "/img/uploads/hero.jpg",
+  "nasta_steg_rubrik": "Nästa steg"
 }
